@@ -74,7 +74,7 @@ fieldset{border:0;padding:0}
 legend{font-weight:800;font-size:.92rem;margin-bottom:8px}
 .roles{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
 .roles label{cursor:pointer;display:grid;place-items:center;gap:4px;text-align:center;padding:10px 4px;border:3px solid #000;border-radius:12px;background:#fff;font:800 .78rem var(--body);transition:transform .1s}
-.roles label span{font-size:1.4rem;line-height:1}
+.roles label svg{display:block}
 .roles label:has(input:checked){background:var(--gig);box-shadow:3px 3px 0 #000;transform:translate(-2px,-2px)}
 .roles label:has(input:focus-visible){outline:3px solid var(--cherry);outline-offset:2px}
 .roles input{position:absolute;opacity:0;pointer-events:none}
@@ -88,6 +88,28 @@ legend{font-weight:800;font-size:.92rem;margin-bottom:8px}
 .out{min-height:1.4em;font-weight:700;color:var(--cherry);font-size:.92rem}
 .fine{font-size:.78rem;color:var(--mute);font-weight:600}
 .hp{position:absolute;left:-9999px}
+.admit{margin-top:10px;font:24px var(--mono);letter-spacing:.06em;color:var(--paper);opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.admit span{color:var(--gig)}
+.admit span.empty{opacity:.45}
+details.opt{border:2px dashed rgba(0,0,0,.35);border-radius:12px;padding:10px 12px}
+details.opt summary{cursor:pointer;font-weight:800;font-size:.9rem;list-style:none}
+details.opt summary::-webkit-details-marker{display:none}
+details.opt summary small{font-weight:600;color:var(--mute)}
+details.opt[open]{border-style:solid;border-color:#000}
+details.opt[open] summary{margin-bottom:12px}
+.what{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.what span{background:#000;color:var(--gig);border-radius:999px;padding:.35em .9em;font:800 .85rem var(--body);display:inline-flex;align-items:center;gap:8px}
+.what span::before{content:"✦";color:var(--cherry)}
+.faq{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:10px 5vw 30px;display:grid;gap:10px}
+.faq h2{font:400 2rem var(--display);margin-bottom:6px}
+.faq details{background:var(--paper2);border:3px solid #000;border-radius:14px;box-shadow:4px 4px 0 #000;padding:14px 18px;max-width:760px}
+.faq summary{cursor:pointer;font-weight:800;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:400 1.3rem var(--display);line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin-top:10px;font-size:.95rem}
+.pass .acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
 /* success: the guest pass */
 .pass{padding:26px 24px 28px;display:grid;gap:16px;text-align:center}
 .pass .no{font:400 clamp(4rem,12vw,6.5rem)/.9 var(--display)}
@@ -125,6 +147,7 @@ details.privacy div{margin-top:10px;background:var(--paper2);border:3px solid #0
 <main>
   <section class="intro">
     <h1>Get on the<br><em>guest list</em></h1>
+    <div class="what"><span>Find acts</span><span>Check dates</span><span>Book in one place</span></div>
     <p class="lede">GigEka is coming to Sri Lanka's live scene. Join the guest list to get in before everyone else, whether you perform, run a crew, own a venue or plan events.</p>
 
   </section>
@@ -135,16 +158,16 @@ details.privacy div{margin-top:10px;background:var(--paper2);border:3px solid #0
     </ul>
 
   <section class="ticket" id="join" aria-labelledby="joinT">
-    <div class="t-head"><small>ADMIT ONE ✦ EARLY ACCESS</small><h2 id="joinT">Your guest pass</h2><div class="stub" aria-hidden="true">NO.<br>— — —</div></div>
+    <div class="t-head"><small>ADMIT ONE ✦ EARLY ACCESS</small><h2 id="joinT">Your guest pass</h2><p class="admit" id="admit">Admit: <span id="admitName">your name here</span></p><div class="stub" aria-hidden="true">NO.<br>— — —</div></div>
     <div class="perf" aria-hidden="true"></div>
     <form id="form" novalidate>
       <fieldset><legend>I'm joining as</legend>
         <div class="roles">
-          <label><input type="radio" name="role" value="artist" checked><span aria-hidden="true">🎤</span>Artist</label>
-          <label><input type="radio" name="role" value="crew"><span aria-hidden="true">🎛️</span>Crew</label>
-          <label><input type="radio" name="role" value="venue"><span aria-hidden="true">🏛️</span>Venue</label>
-          <label><input type="radio" name="role" value="organizer"><span aria-hidden="true">📋</span>Organizer</label>
-          <label><input type="radio" name="role" value="fan"><span aria-hidden="true">🎟️</span>Fan</label>
+          <label><input type="radio" name="role" value="artist" checked><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v4M8.5 21.5h7"/></svg>Artist</label>
+          <label><input type="radio" name="role" value="crew"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><circle cx="12" cy="14.5" r="3.6"/><circle cx="12" cy="7" r="1.6"/></svg>Crew</label>
+          <label><input type="radio" name="role" value="venue"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10.5M19 21V10.5M9.5 21v-6h5v6M2 10.5 12 4l10 6.5"/></svg>Venue</label>
+          <label><input type="radio" name="role" value="organizer"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M8 14h3M8 17h6"/></svg>Organizer</label>
+          <label><input type="radio" name="role" value="fan"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a1.5 1.5 0 0 0 0 3v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a1.5 1.5 0 0 0 0-3z"/><path d="M14 6.5v11" stroke-dasharray="2 2.5"/></svg>Fan</label>
         </div>
       </fieldset>
       <label class="f"><span id="nameLbl">Name or act name</span><input name="name" required maxlength="80" autocomplete="name"></label>
@@ -153,10 +176,11 @@ details.privacy div{margin-top:10px;background:var(--paper2);border:3px solid #0
         <label class="f">City<input name="city" maxlength="40" list="cities" placeholder="Colombo" autocomplete="address-level2"></label>
         <label class="f" id="catBox"><span id="catLbl">What do you do?</span><select name="category"></select></label>
       </div>
+      <details class="opt"><summary>+ Add WhatsApp or Instagram <small>(optional)</small></summary>
       <div class="two">
         <label class="f">WhatsApp <small>(optional)</small><input name="whatsapp" type="tel" maxlength="20" placeholder="07X XXX XXXX" inputmode="tel" autocomplete="tel"></label>
         <label class="f">Instagram <small>(optional)</small><input name="instagram" maxlength="40" placeholder="@yourhandle"></label>
-      </div>
+      </div></details>
       <label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
       <label class="ck"><input type="checkbox" name="consent" required> <span>I agree that GigEka can store these details to contact me about early access. <a href="#privacy">How we use them</a></span></label>
       <label class="ck"><input type="checkbox" name="updates"> <span>Send me launch news on email or WhatsApp too (optional).</span></label>
@@ -170,6 +194,7 @@ details.privacy div{margin-top:10px;background:var(--paper2);border:3px solid #0
       <span class="tag" id="pRole"></span>
       <div class="barcode" aria-hidden="true"></div>
       <div class="code" id="pCode"></div>
+      <div class="acts"><button class="btn" type="button" id="savePass">Save my pass for Instagram</button></div>
       <div class="share">
         <b>Move up the list: share your invite link</b>
         <div class="row"><label class="sr" for="link">Your invite link</label><input id="link" readonly><button class="btn light" type="button" id="copy" style="padding:.5em 1em;font-size:.85rem">Copy</button></div>
@@ -179,6 +204,12 @@ details.privacy div{margin-top:10px;background:var(--paper2);border:3px solid #0
     </div>
   </section>
 </main>
+<section class="faq" aria-labelledby="faqT"><h2 id="faqT">Good to know</h2>
+  <details><summary>What is GigEka?</summary><p>A Sri Lankan platform where organizers find artists, crews and venues, check who's free and send booking requests, with everything kept in one shared record instead of lost chats.</p></details>
+  <details><summary>Does it cost anything to join the list?</summary><p>No. The guest list is free, and joining doesn't commit you to anything.</p></details>
+  <details><summary>When does it open?</summary><p>We're opening in stages. People higher on the list get in first, so share your invite link to move up.</p></details>
+  <details><summary>I'm an artist. What happens next?</summary><p>Before launch we'll contact you to set up your founding profile, so organizers can find you from day one.</p></details>
+</section>
 <details class="privacy" id="privacy"><summary>How we use your details</summary><div>
   <p>We collect your name, email, role, city and anything optional you add (category, WhatsApp, Instagram) so we can invite you to GigEka early and, for artists, crews and venues, help you set up your profile at launch.</p>
   <p>We only use them for GigEka. We don't sell them or share them with advertisers. They're stored with our database provider (Supabase), which may keep data on servers outside Sri Lanka.</p>
@@ -189,6 +220,7 @@ details.privacy div{margin-top:10px;background:var(--paper2);border:3px solid #0
 
 <script src="config.js"></script>
 <script>if(window.GL_CONFIG&&GL_CONFIG.supabaseUrl&&GL_CONFIG.supabaseKey)document.write('<script src="assets/supabase.js"><\/script>')</script>
+<script src="pass.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

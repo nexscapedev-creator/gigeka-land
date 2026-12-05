@@ -38,7 +38,9 @@
   count();
 
   const valid = e => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e);
-  form.addEventListener("input", e => e.target.removeAttribute("aria-invalid"));
+  form.addEventListener("input", e => { e.target.removeAttribute("aria-invalid");
+    if(e.target.name === "name"){ const v = e.target.value.trim(), el = $("admitName"); el.textContent = v || "your name here"; el.classList.toggle("empty", !v); } });
+  $("admitName").classList.add("empty");
   form.addEventListener("submit", async e => {
     e.preventDefault(); out.textContent = "";
     const f = Object.fromEntries(new FormData(form));
@@ -77,6 +79,15 @@
     const msg = `I'm on the GigEka guest list! Sri Lanka's live scene, all in one place. Join with my link: ${link}`;
     $("wa").href = "https://wa.me/?text=" + encodeURIComponent(msg);
     if(navigator.share){ $("shareBtn").hidden = false; $("shareBtn").onclick = () => navigator.share({ title:"GigEka guest list", text:msg, url:link }).catch(() => {}); }
+    $("admit").hidden = true;
+    const passData = { no:String(r.guest_no).padStart(3, "0"), name:f.name.trim(), role:$("pRole").textContent, code:r.ref_code, site:link.split("?")[0] };
+    $("savePass").onclick = async () => { const b = $("savePass"); b.disabled = true; b.textContent = "Making your pass…";
+      const cv = await GLPass.draw(passData); const file = `GigEka-guest-${passData.no}.png`;
+      cv.toBlob(async blob => { const fl = new File([blob], file, { type:"image/png" });
+        if(navigator.canShare && navigator.canShare({ files:[fl] })){ try { await navigator.share({ files:[fl], title:"GigEka guest list" }); } catch(_) {} }
+        else { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = file; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
+        b.disabled = false; b.textContent = "Save my pass for Instagram"; }, "image/png"); };
+    GLPass.confetti();
     $("invited").textContent = r.invited ? `${r.invited} friend${r.invited === 1 ? " has" : "s have"} joined with your link.` : "Nobody has used your link yet. Be the first to share it!";
     p.focus(); p.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"center" });
     count();
