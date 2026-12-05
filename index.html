@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get on the guest list – GigEka</title>
+<meta name="description" content="GigEka is coming to Sri Lanka's live scene. Get on the guest list for early access as an artist, crew, venue or organizer.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="GigEka">
+<meta property="og:title" content="Get on the GigEka guest list"><meta property="og:description" content="Early access for Sri Lanka's artists, crews, venues and organizers.">
+<meta property="og:image" content="https://gigeka.lk/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FECD04">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="preload" href="assets/fonts/bowlby-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Bowlby One";font-weight:400;font-display:swap;src:url(assets/fonts/bowlby-one-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Bricolage Grotesque";font-weight:200 800;font-display:swap;src:url(assets/fonts/bricolage-grotesque-latin-opsz-normal.woff2) format("woff2-variations")}
+@font-face{font-family:"VT323";font-weight:400;font-display:swap;src:url(assets/fonts/vt323-latin-400-normal.woff2) format("woff2")}
+:root{--gig:#FECD04;--cherry:#E0362C;--ink:#000;--paper:#E9E8E4;--paper2:#F6F4EE;--mute:#5C5952;--display:"Bowlby One",Impact,sans-serif;--body:"Bricolage Grotesque",system-ui,sans-serif;--mono:"VT323",monospace}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth}
+body{font:18px/1.5 var(--body);background:var(--gig);color:var(--ink);min-height:100vh}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:repeating-conic-gradient(from 0deg at 85% 18%, rgba(0,0,0,.05) 0deg 7deg, transparent 7deg 14deg);
+  -webkit-mask-image:radial-gradient(circle at 85% 18%,#000 0 30%,transparent 80%);mask-image:radial-gradient(circle at 85% 18%,#000 0 30%,transparent 80%)}
+body::after{content:"";position:fixed;left:0;bottom:0;width:60vw;height:60vh;pointer-events:none;z-index:0;
+  background-image:radial-gradient(rgba(0,0,0,.18) 1.6px,transparent 1.9px);background-size:16px 16px;
+  -webkit-mask-image:radial-gradient(ellipse at 0 100%,#000 0 20%,transparent 70%);mask-image:radial-gradient(ellipse at 0 100%,#000 0 20%,transparent 70%)}
+a{color:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--cherry);outline-offset:3px}
+.marquee{position:relative;z-index:2;background:#000;color:var(--gig);overflow:hidden;height:44px;display:flex;align-items:center}
+.marquee div{display:flex;gap:26px;white-space:nowrap;font:30px var(--mono);animation:mq 34s linear infinite;padding-left:26px}
+.marquee span::after{content:" ✦";color:var(--cherry)}
+@keyframes mq{to{transform:translateX(-50%)}}
+header{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:18px 5vw}
+header img{height:46px;width:auto}
+header .count{font:800 .9rem var(--body);background:#000;color:var(--gig);border-radius:999px;padding:.45em 1em;display:flex;gap:8px;align-items:center}
+header .count i{width:9px;height:9px;border-radius:50%;background:var(--cherry);animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+main{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:20px 5vw 70px;display:grid;grid-template-columns:1.05fr .95fr;grid-template-areas:"intro join" "perks join";grid-template-rows:auto 1fr;column-gap:56px;row-gap:28px;align-items:start}
+.intro{grid-area:intro;position:relative}.ticket{grid-area:join}.perks{grid-area:perks}
+.intro h1{font:400 clamp(3rem,7vw,6.2rem)/.9 var(--display);letter-spacing:-.01em}
+.intro h1 em{font-style:normal;color:#000;background:#fff;padding:0 .12em;box-shadow:6px 6px 0 var(--cherry);display:inline-block;transform:rotate(-2deg)}
+.intro p.lede{font-size:1.15rem;margin:26px 0 22px;max-width:30em}
+.perks{list-style:none;padding:0;display:grid;gap:10px;max-width:30em;margin:0}
+.perks li{display:flex;gap:12px;align-items:flex-start;background:var(--paper2);border:3px solid #000;border-radius:14px;padding:12px 14px;box-shadow:4px 4px 0 #000;font-weight:600}
+.perks b{display:block;font-weight:800}
+.perks .n{flex:none;width:30px;height:30px;border-radius:50%;background:#000;color:var(--gig);display:grid;place-items:center;font:400 .95rem var(--display)}
+.deco{position:absolute;left:0;right:0;top:44px;height:760px;overflow:hidden;pointer-events:none;z-index:0}
+.record{position:absolute;right:-150px;top:70px;width:440px;height:440px;border-radius:50%;opacity:.95;
+  background:radial-gradient(circle,var(--gig) 0 3%,var(--cherry) 3.3% 22%,#111 22.5% 24%,transparent 24.2%),repeating-radial-gradient(circle,#141414 0 2px,#1f1f1f 2px 3px,#0a0a0a 3px 5px);animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* the guest list ticket (form) */
+.ticket{position:relative;background:var(--paper2);border:3px solid #000;border-radius:22px;box-shadow:10px 10px 0 #000}
+.ticket::before,.ticket::after{content:"";position:absolute;top:118px;width:34px;height:34px;border-radius:50%;background:var(--gig);border:3px solid #000}
+.ticket::before{left:-19px;clip-path:inset(0 0 0 50%)}
+.ticket::after{right:-19px;clip-path:inset(0 50% 0 0)}
+.t-head{background:#000;color:var(--gig);border-radius:18px 18px 0 0;padding:20px 24px 26px;position:relative}
+.t-head small{font:24px var(--mono);letter-spacing:.06em;opacity:.85}
+.t-head h2{font:400 2rem/1 var(--display);margin-top:4px}
+.t-head .stub{position:absolute;right:20px;top:18px;font:22px var(--mono);text-align:right;line-height:1}
+.perf{border-top:3px dashed #000;margin:0 26px}
+form{padding:22px 24px 24px;display:grid;gap:14px}
+.f{display:grid;gap:6px;font-weight:800;font-size:.92rem}
+.f small{font-weight:600;color:var(--mute)}
+input,select{font:inherit;font-size:1rem;font-weight:500;width:100%;padding:.7em 1em;border:3px solid #000;border-radius:12px;background:#fff;color:#000}
+input:focus,select:focus{outline:none;border-color:var(--cherry);box-shadow:0 0 0 3px rgba(224,54,44,.2)}
+input[aria-invalid=true]{border-color:var(--cherry)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+fieldset{border:0;padding:0}
+legend{font-weight:800;font-size:.92rem;margin-bottom:8px}
+.roles{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.roles label{cursor:pointer;display:grid;place-items:center;gap:4px;text-align:center;padding:10px 4px;border:3px solid #000;border-radius:12px;background:#fff;font:800 .78rem var(--body);transition:transform .1s}
+.roles label span{font-size:1.4rem;line-height:1}
+.roles label:has(input:checked){background:var(--gig);box-shadow:3px 3px 0 #000;transform:translate(-2px,-2px)}
+.roles label:has(input:focus-visible){outline:3px solid var(--cherry);outline-offset:2px}
+.roles input{position:absolute;opacity:0;pointer-events:none}
+.ck{display:flex;gap:10px;align-items:flex-start;font-size:.88rem;font-weight:600;line-height:1.4}
+.ck input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:#000}
+.btn{font:800 1.1rem var(--body);padding:.95em 1.4em;border:3px solid #000;border-radius:999px;background:#000;color:var(--gig);cursor:pointer;box-shadow:5px 5px 0 var(--cherry);transition:transform .12s,box-shadow .12s;display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--cherry)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--cherry)}
+.btn[disabled]{opacity:.6;cursor:wait}
+.btn.light{background:#fff;color:#000;box-shadow:4px 4px 0 #000}
+.out{min-height:1.4em;font-weight:700;color:var(--cherry);font-size:.92rem}
+.fine{font-size:.78rem;color:var(--mute);font-weight:600}
+.hp{position:absolute;left:-9999px}
+/* success: the guest pass */
+.pass{padding:26px 24px 28px;display:grid;gap:16px;text-align:center}
+.pass .no{font:400 clamp(4rem,12vw,6.5rem)/.9 var(--display)}
+.pass .no small{display:block;font:24px var(--mono);letter-spacing:.08em}
+.pass .name{font:400 1.6rem var(--display)}
+.pass .tag{justify-self:center;background:#000;color:var(--gig);border-radius:999px;padding:.35em 1em;font:800 .85rem var(--body);text-transform:uppercase;letter-spacing:.05em}
+.barcode{height:56px;margin:4px auto 0;width:78%;background:repeating-linear-gradient(90deg,#000 0 3px,transparent 3px 5px,#000 5px 6px,transparent 6px 10px,#000 10px 14px,transparent 14px 16px)}
+.code{font:26px var(--mono);letter-spacing:.2em}
+.share{display:grid;gap:10px;background:#fff;border:3px solid #000;border-radius:14px;padding:14px;text-align:left}
+.share b{font-size:.95rem}
+.share .row{display:flex;gap:8px}
+.share input{font-size:.85rem}
+.share .btns{display:flex;flex-wrap:wrap;gap:8px}
+.share .btns a,.share .btns button{font:800 .85rem var(--body);border:2px solid #000;border-radius:999px;padding:.45em .9em;background:var(--paper2);color:#000;cursor:pointer;text-decoration:none}
+.preview{position:relative;z-index:2;max-width:1180px;margin:0 auto 18px;padding:0 5vw}
+.preview p{background:#000;color:var(--gig);border-radius:12px;padding:10px 14px;font-weight:700;font-size:.88rem}
+footer{position:relative;z-index:1;border-top:3px solid #000;background:#000;color:var(--paper);padding:26px 5vw;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;font-size:.9rem}
+footer a{color:var(--gig)}
+details.privacy{max-width:1180px;margin:0 auto;padding:0 5vw 40px;position:relative;z-index:1}
+details.privacy summary{cursor:pointer;font-weight:800}
+details.privacy div{margin-top:10px;background:var(--paper2);border:3px solid #000;border-radius:14px;padding:16px 18px;font-size:.92rem;display:grid;gap:8px}
+@media (max-width:900px){main{grid-template-columns:1fr;grid-template-areas:"intro" "join" "perks";row-gap:30px}.record{width:260px;height:260px;right:-150px;top:120px;opacity:.35}.intro p.lede{margin-bottom:0}}
+@media (max-width:520px){.roles{grid-template-columns:repeat(3,1fr)}.two{grid-template-columns:1fr}.t-head .stub{display:none}body{font-size:17px}}
+@media (prefers-reduced-motion:reduce){.marquee div,.record,header .count i{animation:none}}
+</style>
+</head>
+<body>
+<div class="marquee" aria-hidden="true"><div><span>GUEST LIST NOW OPEN</span><span>GIGEKA</span><span>BRINGING EVERY GIG TOGETHER</span><span>ARTISTS</span><span>CREW</span><span>VENUES</span><span>ORGANIZERS</span><span>GUEST LIST NOW OPEN</span><span>GIGEKA</span><span>BRINGING EVERY GIG TOGETHER</span><span>ARTISTS</span><span>CREW</span><span>VENUES</span><span>ORGANIZERS</span></div></div>
+<header>
+  <a href="#join" aria-label="GigEka"><img src="logo.webp" alt="GigEka" width="68" height="46"></a>
+  <span class="count" id="count" hidden><i aria-hidden="true"></i><span id="countText"></span></span>
+</header>
+<div class="deco" aria-hidden="true"><div class="record"></div></div>
+<div class="preview" id="previewNote" hidden><p>Preview mode: sign-ups are saved in this browser only until the guest list is connected.</p></div>
+<main>
+  <section class="intro">
+    <h1>Get on the<br><em>guest list</em></h1>
+    <p class="lede">GigEka is coming to Sri Lanka's live scene. Join the guest list to get in before everyone else, whether you perform, run a crew, own a venue or plan events.</p>
+
+  </section>
+  <ul class="perks">
+      <li><span class="n">1</span><span><b>Early access</b>You're first in when GigEka opens.</span></li>
+      <li><span class="n">2</span><span><b>Founding profile</b>Artists, crews and venues set up before launch day.</span></li>
+      <li><span class="n">3</span><span><b>Move up the list</b>Share your invite link. Every friend who joins moves you up.</span></li>
+    </ul>
+
+  <section class="ticket" id="join" aria-labelledby="joinT">
+    <div class="t-head"><small>ADMIT ONE ✦ EARLY ACCESS</small><h2 id="joinT">Your guest pass</h2><div class="stub" aria-hidden="true">NO.<br>— — —</div></div>
+    <div class="perf" aria-hidden="true"></div>
+    <form id="form" novalidate>
+      <fieldset><legend>I'm joining as</legend>
+        <div class="roles">
+          <label><input type="radio" name="role" value="artist" checked><span aria-hidden="true">🎤</span>Artist</label>
+          <label><input type="radio" name="role" value="crew"><span aria-hidden="true">🎛️</span>Crew</label>
+          <label><input type="radio" name="role" value="venue"><span aria-hidden="true">🏛️</span>Venue</label>
+          <label><input type="radio" name="role" value="organizer"><span aria-hidden="true">📋</span>Organizer</label>
+          <label><input type="radio" name="role" value="fan"><span aria-hidden="true">🎟️</span>Fan</label>
+        </div>
+      </fieldset>
+      <label class="f"><span id="nameLbl">Name or act name</span><input name="name" required maxlength="80" autocomplete="name"></label>
+      <label class="f">Email<input name="email" type="email" required maxlength="200" autocomplete="email" inputmode="email"></label>
+      <div class="two">
+        <label class="f">City<input name="city" maxlength="40" list="cities" placeholder="Colombo" autocomplete="address-level2"></label>
+        <label class="f" id="catBox"><span id="catLbl">What do you do?</span><select name="category"></select></label>
+      </div>
+      <div class="two">
+        <label class="f">WhatsApp <small>(optional)</small><input name="whatsapp" type="tel" maxlength="20" placeholder="07X XXX XXXX" inputmode="tel" autocomplete="tel"></label>
+        <label class="f">Instagram <small>(optional)</small><input name="instagram" maxlength="40" placeholder="@yourhandle"></label>
+      </div>
+      <label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+      <label class="ck"><input type="checkbox" name="consent" required> <span>I agree that GigEka can store these details to contact me about early access. <a href="#privacy">How we use them</a></span></label>
+      <label class="ck"><input type="checkbox" name="updates"> <span>Send me launch news on email or WhatsApp too (optional).</span></label>
+      <p class="out" id="out" aria-live="polite"></p>
+      <button class="btn" type="submit" id="go">Put me on the list →</button>
+      <p class="fine">No spam. We'll only contact you about GigEka, and you can ask us to remove you any time.</p>
+    </form>
+    <div class="pass" id="pass" hidden tabindex="-1">
+      <div class="no"><small>YOU'RE GUEST NO.</small><span id="pNo">—</span></div>
+      <div class="name" id="pName"></div>
+      <span class="tag" id="pRole"></span>
+      <div class="barcode" aria-hidden="true"></div>
+      <div class="code" id="pCode"></div>
+      <div class="share">
+        <b>Move up the list: share your invite link</b>
+        <div class="row"><label class="sr" for="link">Your invite link</label><input id="link" readonly><button class="btn light" type="button" id="copy" style="padding:.5em 1em;font-size:.85rem">Copy</button></div>
+        <div class="btns"><a id="wa" target="_blank" rel="noopener">WhatsApp</a><button type="button" id="shareBtn" hidden>Share…</button></div>
+        <span class="fine" id="invited"></span>
+      </div>
+    </div>
+  </section>
+</main>
+<details class="privacy" id="privacy"><summary>How we use your details</summary><div>
+  <p>We collect your name, email, role, city and anything optional you add (category, WhatsApp, Instagram) so we can invite you to GigEka early and, for artists, crews and venues, help you set up your profile at launch.</p>
+  <p>We only use them for GigEka. We don't sell them or share them with advertisers. They're stored with our database provider (Supabase), which may keep data on servers outside Sri Lanka.</p>
+  <p>We aim to follow Sri Lanka's Personal Data Protection Act, No. 9 of 2022. To see, correct or delete your details, email <a id="mail" href="mailto:hello@gigeka.lk">hello@gigeka.lk</a>.</p>
+</div></details>
+<datalist id="cities"><option>Colombo</option><option>Kandy</option><option>Galle</option><option>Negombo</option><option>Jaffna</option><option>Matara</option><option>Kurunegala</option><option>Anuradhapura</option><option>Trincomalee</option><option>Batticaloa</option><option>Nuwara Eliya</option><option>Ratnapura</option><option>Badulla</option></datalist>
+<footer><span>© <span id="yr">2026</span> GigEka. A CS-54 project.</span><span><a id="ig" href="https://instagram.com/gigeka.lk" target="_blank" rel="noopener">@gigeka.lk on Instagram</a></span></footer>
+
+<script src="config.js"></script>
+<script>if(window.GL_CONFIG&&GL_CONFIG.supabaseUrl&&GL_CONFIG.supabaseKey)document.write('<script src="assets/supabase.js"><\/script>')</script>
+<script src="app.js"></script>
+</body>
+</html>
