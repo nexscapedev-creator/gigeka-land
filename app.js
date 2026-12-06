@@ -80,17 +80,38 @@
     $("wa").href = "https://wa.me/?text=" + encodeURIComponent(msg);
     if(navigator.share){ $("shareBtn").hidden = false; $("shareBtn").onclick = () => navigator.share({ title:"GigEka guest list", text:msg, url:link }).catch(() => {}); }
     $("admit").hidden = true;
-    const passData = { no:String(r.guest_no).padStart(3, "0"), name:f.name.trim(), role:$("pRole").textContent, code:r.ref_code, site:link.split("?")[0] };
-    $("savePass").onclick = async () => { const b = $("savePass"); b.disabled = true; b.textContent = "Making your pass…";
-      const cv = await GLPass.draw(passData); const file = `GigEka-guest-${passData.no}.png`;
-      cv.toBlob(async blob => { const fl = new File([blob], file, { type:"image/png" });
-        if(navigator.canShare && navigator.canShare({ files:[fl] })){ try { await navigator.share({ files:[fl], title:"GigEka guest list" }); } catch(_) {} }
-        else { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = file; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
-        b.disabled = false; b.textContent = "Save my pass for Instagram"; }, "image/png"); };
+    const passData = { no:String(r.guest_no).padStart(3, "0"), name:f.name.trim(), role:$("pRole").textContent,
+      roleShort: ROLES[f.role].label + (f.category ? " · " + f.category : ""), code:r.ref_code, site:link.split("?")[0] };
+    $("savePass").onclick = () => studio(passData);
     GLPass.confetti();
     $("invited").textContent = r.invited ? `${r.invited} friend${r.invited === 1 ? " has" : "s have"} joined with your link.` : "Nobody has used your link yet. Be the first to share it!";
     p.focus(); p.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"center" });
     count();
+  }
+
+  /* pass studio: live preview with a look, size, headline and city option */
+  const opts = { look:"midnight", fmt:"story", headline:"onlist", showCity:true };
+  function studio(p){
+    const d = $("studio"), cv = $("stCv");
+    const paint = () => GLPass.draw(p, { ...opts, canvas:cv });
+    const pick = (grp, val) => { opts[grp] = val; d.querySelectorAll(`[data-${grp}]`).forEach(b => b.setAttribute("aria-pressed", b.dataset[grp] === val)); paint(); };
+    if(!d.dataset.ready){
+      d.dataset.ready = "1";
+      d.addEventListener("click", e => {
+        const b = e.target.closest("[data-look],[data-fmt],[data-headline]"); if(b){ const k = ["look","fmt","headline"].find(k => k in b.dataset); pick(k, b.dataset[k]); }
+        if(e.target.closest("[data-close]") || e.target === d) d.close();
+      });
+      $("stCity").addEventListener("change", e => { opts.showCity = e.target.checked; paint(); });
+      $("stSave").addEventListener("click", () => { const b = $("stSave"); b.disabled = true;
+        cv.toBlob(async blob => { const file = `GigEka-guest-${p.no}-${opts.fmt}.png`, fl = new File([blob], file, { type:"image/png" });
+          if(navigator.canShare && navigator.canShare({ files:[fl] })){ try { await navigator.share({ files:[fl], title:"GigEka guest list" }); } catch(_) {} }
+          else { const a2 = document.createElement("a"); a2.href = URL.createObjectURL(blob); a2.download = file; a2.click(); setTimeout(() => URL.revokeObjectURL(a2.href), 4000); }
+          b.disabled = false; }, "image/png"); });
+    }
+    ["look","fmt","headline"].forEach(k => d.querySelectorAll(`[data-${k}]`).forEach(b => b.setAttribute("aria-pressed", b.dataset[k] === opts[k])));
+    $("stCity").checked = opts.showCity;
+    $("stSave").textContent = navigator.canShare ? "Share my pass" : "Download PNG";
+    paint(); try { d.showModal(); } catch(_) { d.setAttribute("open", ""); }
   }
   $("copy").addEventListener("click", async () => { try { await navigator.clipboard.writeText($("link").value); $("copy").textContent = "Copied!"; } catch(_) { $("link").select(); } setTimeout(() => $("copy").textContent = "Copy", 1800); });
 })();

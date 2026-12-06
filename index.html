@@ -142,6 +142,33 @@ details.opt[open] summary{margin-bottom:12px}
 .share .btns a:hover,.share .btns button:hover{border-color:var(--gig);color:var(--gig)}
 .share .fine{text-align:left}
 .confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
+/* pass studio */
+dialog.studio{margin:auto;border:2px solid var(--line);border-radius:24px;background:var(--bg2);color:var(--ink);padding:0;width:min(960px,calc(100vw - 24px));max-height:calc(100vh - 24px);box-shadow:0 40px 120px rgba(0,0,0,.7)}
+dialog.studio::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(4px)}
+.st-wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:0;max-height:calc(100vh - 28px)}
+.st-prev{background:#0a0a0a;display:grid;place-items:center;padding:22px;border-radius:22px 0 0 22px;background-image:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,255,255,.03) 0deg 6deg,transparent 6deg 12deg)}
+.st-prev canvas{max-width:100%;max-height:calc(100vh - 90px);height:auto;width:auto;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.st-ctl{padding:22px 22px 24px;display:flex;flex-direction:column;gap:16px;overflow:auto}
+.st-top{display:flex;align-items:center;justify-content:space-between}
+.st-top h2{font:400 1.5rem var(--display)}
+.st-x{width:38px;height:38px;border-radius:50%;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-size:1rem}
+.st-x:hover{border-color:var(--gig);color:var(--gig)}
+.st-sub{color:var(--mute);font-size:.92rem;margin-top:-8px}
+.studio fieldset{border:0;padding:0;margin:0}
+.studio legend{font-weight:700;font-size:.85rem;color:#CFCBC2;margin-bottom:8px}
+.st-sw{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.st-sw button{aspect-ratio:1.15;border-radius:14px;border:2px solid var(--line);cursor:pointer;background:linear-gradient(135deg,var(--a) 0 62%,var(--b) 62%);color:transparent;font:800 .74rem var(--body);position:relative;overflow:hidden}
+.st-sw button::after{content:attr(data-look);position:absolute;left:0;right:0;bottom:0;padding:5px 0;background:rgba(0,0,0,.65);color:#fff;text-transform:capitalize;font:700 .72rem var(--body)}
+.st-sw button[aria-pressed=true]{border-color:var(--gig);box-shadow:0 0 0 3px rgba(254,205,4,.35)}
+.st-chips{display:flex;flex-wrap:wrap;gap:7px}
+.st-chips button,.st-seg button{font:700 .82rem var(--body);border:2px solid var(--line);border-radius:999px;background:#111010;color:#CFCBC2;padding:.45em .9em;cursor:pointer}
+.st-chips button:hover,.st-seg button:hover{border-color:#6F6A61}
+.st-chips button[aria-pressed=true],.st-seg button[aria-pressed=true]{background:var(--gig);color:#000;border-color:var(--gig)}
+.st-seg{display:flex;gap:8px}
+.st-seg button{flex:1}
+.st-save{margin-top:auto;width:100%}
+.st-ck{margin-top:2px}
+@media (max-width:760px){.st-wrap{grid-template-columns:1fr;overflow:auto}.st-prev{border-radius:22px 22px 0 0;padding:16px}.st-prev canvas{max-height:46vh}}
 /* faq + footer */
 .faq{position:relative;z-index:1;max-width:1360px;margin:0 auto;padding:10px 48px 30px;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .faq h2{grid-column:1/-1;font:400 1.8rem var(--display);margin-bottom:6px}
@@ -221,7 +248,7 @@ footer a{color:var(--gig)}
       <span class="tag" id="pRole"></span>
       <div class="barcode" aria-hidden="true"></div>
       <div class="code" id="pCode"></div>
-      <div class="acts"><button class="btn" type="button" id="savePass">Save my pass for Instagram</button></div>
+      <div class="acts"><button class="btn" type="button" id="savePass">Make my shareable pass ✦</button></div>
       <div class="share">
         <b>Move up the list: share your invite link</b>
         <div class="row"><label class="sr" for="link">Your invite link</label><input id="link" readonly><button class="btn light" type="button" id="copy" style="padding:.5em 1em;font-size:.85rem">Copy</button></div>
@@ -243,6 +270,29 @@ footer a{color:var(--gig)}
   <p>We only use them for GigEka. We don't sell them or share them with advertisers. They're stored with our database provider (Supabase), which may keep data on servers outside Sri Lanka.</p>
   <p>We aim to follow Sri Lanka's Personal Data Protection Act, No. 9 of 2022. To see, correct or delete your details, message us on Instagram at <a href="https://instagram.com/gigeka.lk" target="_blank" rel="noopener">@gigeka.lk</a>.</p>
 </div></details>
+<dialog id="studio" class="studio" aria-labelledby="stT">
+  <div class="st-wrap">
+    <div class="st-prev"><canvas id="stCv" aria-label="Your guest pass preview"></canvas></div>
+    <div class="st-ctl">
+      <div class="st-top"><h2 id="stT">Make your pass</h2><button type="button" class="st-x" data-close aria-label="Close">✕</button></div>
+      <p class="st-sub">Pick a look, then share it to your story.</p>
+      <fieldset><legend>Look</legend><div class="st-sw">
+        <button type="button" data-look="midnight" style="--a:#0F0E0D;--b:#FECD04">Midnight</button>
+        <button type="button" data-look="yellow" style="--a:#FECD04;--b:#000">Gig yellow</button>
+        <button type="button" data-look="cherry" style="--a:#E0362C;--b:#FECD04">Cherry</button></div></fieldset>
+      <fieldset><legend>Headline</legend><div class="st-chips">
+        <button type="button" data-headline="onlist">I'm on the guest list</button>
+        <button type="button" data-headline="early">Early access secured</button>
+        <button type="button" data-headline="drop">See you at the drop</button>
+        <button type="button" data-headline="first">First in line</button></div></fieldset>
+      <fieldset><legend>Size</legend><div class="st-seg">
+        <button type="button" data-fmt="story">Story 9:16</button><button type="button" data-fmt="post">Post 4:5</button></div></fieldset>
+      <label class="ck st-ck"><input type="checkbox" id="stCity" checked> <span>Show my city on the pass</span></label>
+      <button type="button" class="btn st-save" id="stSave">Share my pass</button>
+      <p class="fine">Tag <b>@gigeka.lk</b> when you post so we can reshare it.</p>
+    </div>
+  </div>
+</dialog>
 <datalist id="cities"><option>Colombo</option><option>Kandy</option><option>Galle</option><option>Negombo</option><option>Jaffna</option><option>Matara</option><option>Kurunegala</option><option>Anuradhapura</option><option>Trincomalee</option><option>Batticaloa</option><option>Nuwara Eliya</option><option>Ratnapura</option><option>Badulla</option></datalist>
 <footer><span>© <span id="yr">2026</span> GigEka</span><span><a id="ig" href="https://instagram.com/gigeka.lk" target="_blank" rel="noopener">@gigeka.lk on Instagram</a></span></footer>
 
