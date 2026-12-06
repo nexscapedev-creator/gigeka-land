@@ -38,6 +38,19 @@ header img{height:44px;width:auto}
 header .count{font:800 .85rem var(--body);border:2px solid var(--line);background:var(--bg2);border-radius:999px;padding:.45em 1em;display:flex;gap:8px;align-items:center}
 header .count i{width:8px;height:8px;border-radius:50%;background:var(--cherry);box-shadow:0 0 10px var(--cherry);animation:blink 1.4s infinite}
 @keyframes blink{50%{opacity:.3}}
+.hright{display:flex;gap:10px;align-items:center}
+.play{display:inline-flex;align-items:center;gap:10px;font:800 .85rem var(--body);border:2px solid var(--gig);background:transparent;color:var(--gig);border-radius:999px;padding:.5em 1.05em .5em .8em;cursor:pointer;transition:background .15s,color .15s}
+.play:hover{background:rgba(254,205,4,.12)}
+.play.on{background:var(--gig);color:#000}
+.play[disabled]{opacity:.7;cursor:wait}
+.play .eq{display:inline-flex;align-items:flex-end;gap:2px;height:14px}
+.play .eq b{width:3px;height:5px;background:currentColor;border-radius:1px}
+.play.on .eq b{animation:eq .9s ease-in-out infinite}
+.play.on .eq b:nth-child(2){animation-delay:-.3s}.play.on .eq b:nth-child(3){animation-delay:-.6s}
+.play.loading .eq b{animation:eq .5s ease-in-out infinite}
+@keyframes eq{0%,100%{height:4px}50%{height:14px}}
+@media (max-width:520px){.play span{display:none}.play{padding:.55em .7em}}
+@media (prefers-reduced-motion:reduce){.play .eq b{animation:none!important}}
 .preview{position:relative;z-index:2;max-width:1360px;margin:0 auto 10px;padding:0 48px}
 .preview p{border:2px dashed var(--gig);color:var(--gig);border-radius:12px;padding:10px 14px;font-weight:700;font-size:.85rem}
 /* vinyl */
@@ -208,7 +221,8 @@ footer a{color:var(--gig)}
 <div class="marquee" aria-hidden="true"><div class="track"><div class="set"><span>GUEST LIST NOW OPEN</span><span>GIGEKA</span><span>BRINGING EVERY GIG TOGETHER</span><span>ARTISTS</span><span>CREW</span><span>VENUES</span><span>ORGANIZERS</span><span>GUEST LIST NOW OPEN</span><span>GIGEKA</span><span>BRINGING EVERY GIG TOGETHER</span><span>ARTISTS</span><span>CREW</span><span>VENUES</span><span>ORGANIZERS</span><span>GUEST LIST NOW OPEN</span><span>GIGEKA</span><span>BRINGING EVERY GIG TOGETHER</span><span>ARTISTS</span><span>CREW</span><span>VENUES</span><span>ORGANIZERS</span></div><div class="set"><span>GUEST LIST NOW OPEN</span><span>GIGEKA</span><span>BRINGING EVERY GIG TOGETHER</span><span>ARTISTS</span><span>CREW</span><span>VENUES</span><span>ORGANIZERS</span><span>GUEST LIST NOW OPEN</span><span>GIGEKA</span><span>BRINGING EVERY GIG TOGETHER</span><span>ARTISTS</span><span>CREW</span><span>VENUES</span><span>ORGANIZERS</span><span>GUEST LIST NOW OPEN</span><span>GIGEKA</span><span>BRINGING EVERY GIG TOGETHER</span><span>ARTISTS</span><span>CREW</span><span>VENUES</span><span>ORGANIZERS</span></div></div></div>
 <header>
   <a href="#join" aria-label="GigEka"><img src="logo.webp" alt="GigEka" width="68" height="46"></a>
-  <span class="count" id="count" hidden><i aria-hidden="true"></i><span id="countText"></span></span>
+  <div class="hright"><span class="count" id="count" hidden><i aria-hidden="true"></i><span id="countText"></span></span>
+  <button type="button" class="play" id="playBtn" aria-pressed="false"><i class="eq" aria-hidden="true"><b></b><b></b><b></b></i><span>Play the record</span></button></div>
 </header>
 <div class="deco" aria-hidden="true"><div class="record"><div class="lab"><img src="logo.webp" alt="" draggable="false"></div></div></div>
 <div class="preview" id="previewNote" hidden><p>Preview mode: sign-ups are saved in this browser only until the guest list is connected.</p></div>
