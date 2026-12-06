@@ -28,7 +28,7 @@
       const len = ac.sampleRate * 2, nb = ac.createBuffer(1, len, ac.sampleRate), d = nb.getChannelData(0);
       for(let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (0.6 + 0.4 * Math.sin(i / 90));
       const ns = ac.createBufferSource(); ns.buffer = nb; ns.loop = true;
-      noiseFilt = ac.createBiquadFilter(); noiseFilt.type = "bandpass"; noiseFilt.Q.value = 2.2; noiseFilt.frequency.value = 800;
+      noiseFilt = ac.createBiquadFilter(); noiseFilt.type = "bandpass"; noiseFilt.Q.value = 1.2; noiseFilt.frequency.value = 800;
       noiseGain = ac.createGain(); noiseGain.gain.value = 0;
       ns.connect(noiseFilt).connect(noiseGain).connect(master); ns.start();
     } catch(_) { ac = null; }
@@ -36,8 +36,8 @@
   function scratchNoise(v){
     if(!ac || !noiseGain) return;
     const s = Math.min(1, Math.abs(v) / 900), t = ac.currentTime;
-    noiseGain.gain.setTargetAtTime(dragging ? s * (playing ? 0.12 : 0.35) : 0, t, 0.03);
-    noiseFilt.frequency.setTargetAtTime(300 + s * 2600 * (v < 0 ? 0.7 : 1), t, 0.03);
+    noiseGain.gain.setTargetAtTime(dragging ? s * (playing ? 0.05 : 0.22) : 0, t, 0.07);
+    noiseFilt.frequency.setTargetAtTime(400 + s * 1800 * (v < 0 ? 0.75 : 1), t, 0.07);
   }
 
   /* ---------- the original loop: 8 bars of mellow lo-fi at 88 BPM ---------- */
@@ -133,16 +133,16 @@
     const a = ang(e), now = performance.now(); let d = a - lastA;
     if(d > 180) d -= 360; if(d < -180) d += 360;
     angle += d; const dt = Math.max(1, now - lastT) / 1000;
-    vel = vel * 0.6 + (d / dt) * 0.4; lastA = a; lastT = now; scratchNoise(vel);
-    if(playing) setRate(Math.max(-6, Math.min(6, vel / REF)), 0.02);
+    vel = vel * 0.8 + (d / dt) * 0.2; lastA = a; lastT = now; scratchNoise(vel);
+    if(playing) setRate(Math.max(-4, Math.min(4, vel / REF)), 0.006);
   });
   const up = () => { if(!dragging) return; dragging = false; rec.classList.remove("scratching"); scratchNoise(0); };
   rec.addEventListener("pointerup", up); rec.addEventListener("pointercancel", up);
 
   function tick(now){
     const dt = Math.min(0.05, (now - prev) / 1000); prev = now;
-    if(!dragging){ vel += (BASE - vel) * Math.min(1, dt * 2.2); angle += vel * dt; if(playing) setRate(vel / REF, 0.004); }
-    else if(performance.now() - lastT > 80){ vel *= 0.8; scratchNoise(vel); if(playing) setRate(vel / REF, 0.02); }
+    if(!dragging){ vel += (BASE - vel) * Math.min(1, dt * 1.6); angle += vel * dt; if(playing) setRate(vel / REF, 0.004); }
+    else if(performance.now() - lastT > 110){ vel *= 0.9; scratchNoise(vel); if(playing) setRate(vel / REF, 0.006); }
     rec.style.transform = `rotate(${angle}deg)`;
     raf = requestAnimationFrame(tick);
   }
