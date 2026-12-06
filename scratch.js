@@ -1,6 +1,6 @@
-/* Scratchable vinyl with an original loop.
-   The beat below is composed and synthesised in the browser (no copyrighted music, no audio files).
-   Press Play and the record plays the loop; drag the record to scratch it forwards and backwards. */
+/* Scratchable vinyl that plays the GigEka soundtrack (music.mp3).
+   Press Play and the record plays it; drag the record to scratch it forwards and backwards.
+   If the soundtrack can't load, a small loop made in the browser plays instead. */
 (() => {
   const rec = document.querySelector(".record"); if(!rec) return;
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -92,9 +92,12 @@
       initAudio(); if(!ac || !ac.audioWorklet) throw new Error("no worklet");
       const url = URL.createObjectURL(new Blob([WORKLET], { type:"application/javascript" }));
       await ac.audioWorklet.addModule(url); URL.revokeObjectURL(url);
-      const buf = await renderLoop(ac.sampleRate);
+      /* the GigEka soundtrack (music.mp3); falls back to the built-in loop if it can't load */
+      let buf;
+      try { const r = await fetch("music.mp3"); if(!r.ok) throw new Error(r.status); buf = await ac.decodeAudioData(await r.arrayBuffer()); }
+      catch(_) { buf = await renderLoop(ac.sampleRate); }
       player = new AudioWorkletNode(ac, "vinyl", { numberOfInputs:0, outputChannelCount:[2] });
-      player.port.postMessage({ buf:[buf.getChannelData(0), buf.getChannelData(1)] });
+      player.port.postMessage({ buf:[buf.getChannelData(0), buf.numberOfChannels > 1 ? buf.getChannelData(1) : buf.getChannelData(0)] });
       player.connect(master);
     })();
     return ready;
