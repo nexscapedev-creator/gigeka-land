@@ -31,12 +31,12 @@ a{color:inherit}
 .marquee div{display:flex;gap:24px;white-space:nowrap;font:26px var(--mono);animation:mq 36s linear infinite;padding-left:24px}
 .marquee span::after{content:" ✦";color:var(--cherry)}
 @keyframes mq{to{transform:translateX(-50%)}}
-header{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;max-width:1180px;margin:0 auto;padding:20px 28px}
+header{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;max-width:1360px;margin:0 auto;padding:20px 48px}
 header img{height:44px;width:auto}
 header .count{font:800 .85rem var(--body);border:2px solid var(--line);background:var(--bg2);border-radius:999px;padding:.45em 1em;display:flex;gap:8px;align-items:center}
 header .count i{width:8px;height:8px;border-radius:50%;background:var(--cherry);box-shadow:0 0 10px var(--cherry);animation:blink 1.4s infinite}
 @keyframes blink{50%{opacity:.3}}
-.preview{position:relative;z-index:2;max-width:1180px;margin:0 auto 10px;padding:0 28px}
+.preview{position:relative;z-index:2;max-width:1360px;margin:0 auto 10px;padding:0 48px}
 .preview p{border:2px dashed var(--gig);color:var(--gig);border-radius:12px;padding:10px 14px;font-weight:700;font-size:.85rem}
 /* vinyl */
 .deco{position:absolute;left:0;right:0;top:38px;height:900px;overflow:hidden;pointer-events:none;z-index:0}
@@ -46,13 +46,13 @@ header .count i{width:8px;height:8px;border-radius:50%;background:var(--cherry);
 .record .lab img{width:140px}
 @keyframes spin{to{transform:rotate(360deg)}}
 /* layout */
-main{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:24px 28px 40px;display:grid;grid-template-columns:minmax(0,1fr) 470px;grid-template-areas:"intro join" "perks join" "side join";grid-template-rows:auto auto 1fr;column-gap:64px;row-gap:34px;align-items:start}
+main{position:relative;z-index:1;max-width:1360px;margin:0 auto;padding:24px 48px 40px;display:grid;grid-template-columns:minmax(0,1fr) 470px;grid-template-areas:"intro join" "perks join";grid-template-rows:auto 1fr;column-gap:90px;row-gap:34px;align-items:start}
 .intro{grid-area:intro}.ticket{grid-area:join}.perks{grid-area:perks}.side{grid-area:side;display:grid;gap:14px}
 .intro{padding-top:30px}
 .kick{display:inline-flex;gap:10px;align-items:center;font:22px var(--mono);letter-spacing:.08em;background:var(--gig);color:#000;padding:2px 12px;border-radius:6px}
-.intro h1{margin-top:22px;font:400 clamp(2.6rem,5.2vw,4.4rem)/.95 var(--display);letter-spacing:-.01em}
+.intro h1{margin-top:22px;font:400 clamp(2.6rem,5.2vw,4.9rem)/.95 var(--display);letter-spacing:-.01em}
 .intro h1 em{font-style:normal;display:inline-block;margin-top:8px;color:#000;background:var(--gig);padding:.02em .16em .06em;border:4px solid #000;border-radius:14px;box-shadow:7px 7px 0 var(--cherry);transform:rotate(-2deg)}
-.intro p.lede{font-size:1.1rem;margin:26px 0 20px;max-width:31em;color:#CFCBC2}
+.intro p.lede{font-size:1.15rem;margin:28px 0 22px;max-width:32em;color:#CFCBC2}
 .what{display:flex;flex-wrap:wrap;gap:8px}
 .what span{border:2px solid var(--line);color:var(--ink);border-radius:999px;padding:.35em .9em;font:700 .85rem var(--body);display:inline-flex;align-items:center;gap:8px;background:rgba(23,22,20,.7)}
 .what span::before{content:"✦";color:var(--gig)}
@@ -61,8 +61,8 @@ main{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:24px 28p
 .stats b{display:block;font:400 1.5rem var(--display)}
 .stats small{color:var(--mute);font-weight:600}
 /* perks strip */
-.perks{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.perks li{display:flex;flex-direction:column;gap:10px;background:rgba(23,22,20,.85);border:2px solid var(--line);border-radius:16px;padding:14px;font-size:.86rem;line-height:1.4;color:#CFCBC2}
+.perks{list-style:none;padding:0;margin:0;display:grid;gap:12px;max-width:560px}
+.perks li{display:flex;gap:14px;align-items:flex-start;background:rgba(23,22,20,.85);border:2px solid var(--line);border-radius:16px;padding:14px 16px;font-size:.95rem;color:#CFCBC2}
 .perks b{display:block;font-weight:800;color:var(--ink);font-size:.98rem;margin-bottom:2px}
 .perks .n{flex:none;width:34px;height:34px;border-radius:10px;background:var(--gig);color:#000;display:grid;place-items:center;font:400 1rem var(--display)}
 .who{background:rgba(23,22,20,.85);border:2px solid var(--line);border-radius:16px;padding:16px 18px}
@@ -70,7 +70,7 @@ main{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:24px 28p
 .who .tags{display:flex;flex-wrap:wrap;gap:7px}
 .who .tags span{font:700 .8rem var(--body);padding:.3em .75em;border-radius:999px;border:1.5px solid var(--line);color:#CFCBC2}
 .who .tags span:nth-child(4n+1){border-color:var(--gig);color:var(--gig)}
-.igwrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:6px 28px 34px}
+.igwrap{position:relative;z-index:1;max-width:1360px;margin:0 auto;padding:6px 48px 34px}
 .ig{display:flex;gap:14px;align-items:center;text-decoration:none;background:var(--gig);color:#000;border-radius:16px;padding:14px 18px;box-shadow:5px 5px 0 var(--cherry);transition:transform .12s,box-shadow .12s}
 .ig:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--cherry)}
 .ig .ic{flex:none;width:44px;height:44px;border-radius:12px;background:#000;color:var(--gig);display:grid;place-items:center}
@@ -143,7 +143,7 @@ details.opt[open] summary{margin-bottom:12px}
 .share .fine{text-align:left}
 .confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
 /* faq + footer */
-.faq{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:10px 28px 30px;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.faq{position:relative;z-index:1;max-width:1360px;margin:0 auto;padding:10px 48px 30px;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .faq h2{grid-column:1/-1;font:400 1.8rem var(--display);margin-bottom:6px}
 .faq details{background:var(--bg2);border:2px solid var(--line);border-radius:16px;padding:15px 18px}
 .faq details[open]{border-color:#57534B}
@@ -152,15 +152,14 @@ details.opt[open] summary{margin-bottom:12px}
 .faq summary::after{content:"+";font:400 1.2rem var(--display);line-height:1;color:var(--gig)}
 .faq details[open] summary::after{content:"–"}
 .faq p{margin-top:10px;font-size:.93rem;color:#CFCBC2}
-details.privacy{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 28px 40px}
+details.privacy{position:relative;z-index:1;max-width:1360px;margin:0 auto;padding:0 48px 40px}
 details.privacy summary{cursor:pointer;font-weight:800;color:var(--mute)}
 details.privacy div{margin-top:10px;background:var(--bg2);border:2px solid var(--line);border-radius:14px;padding:16px 18px;font-size:.9rem;display:grid;gap:8px;color:#CFCBC2}
 details.privacy a{color:var(--gig)}
-footer{position:relative;z-index:1;border-top:2px solid var(--line);padding:24px 28px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;font-size:.88rem;color:var(--mute);max-width:1180px;margin:0 auto}
+footer{position:relative;z-index:1;border-top:2px solid var(--line);padding:24px 28px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;font-size:.88rem;color:var(--mute);max-width:1360px;margin:0 auto;padding-left:48px;padding-right:48px}
 footer a{color:var(--gig)}
-@media (max-width:980px){main{grid-template-columns:1fr;grid-template-areas:"intro" "join" "perks" "side";grid-template-rows:auto;row-gap:30px}.perks,.side{max-width:none}.intro{padding-top:0}.record{width:300px;height:300px;right:-160px;top:90px;opacity:.5}.record .lab{width:110px;height:110px;margin:-55px}.record .lab img{width:80px}.faq{grid-template-columns:1fr}}
-@media (max-width:640px){.perks{grid-template-columns:1fr}.perks li{flex-direction:row;align-items:flex-start}}
-@media (max-width:520px){.roles{grid-template-columns:repeat(3,1fr)}.two{grid-template-columns:1fr}.t-head .stub{display:none}body{font-size:16px}header{padding:16px 20px}main,.faq,details.privacy{padding-left:20px;padding-right:20px}.stats{gap:18px}}
+@media (max-width:980px){main{grid-template-columns:1fr;grid-template-areas:"intro" "join" "perks";grid-template-rows:auto;row-gap:30px}.perks,.side{max-width:none}.intro{padding-top:0}.record{width:300px;height:300px;right:-160px;top:90px;opacity:.5}.record .lab{width:110px;height:110px;margin:-55px}.record .lab img{width:80px}.faq{grid-template-columns:1fr}}
+@media (max-width:520px){.roles{grid-template-columns:repeat(3,1fr)}.two{grid-template-columns:1fr}.t-head .stub{display:none}body{font-size:16px}header{padding:16px 20px}main,.faq,details.privacy,.preview,.igwrap,footer{padding-left:20px;padding-right:20px}.stats{gap:18px}}
 @media (prefers-reduced-motion:reduce){.marquee div,.record,header .count i{animation:none}}
 </style>
 </head>
@@ -178,7 +177,6 @@ footer a{color:var(--gig)}
     <h1>Get on the<br><em>guest list.</em></h1>
     <p class="lede">GigEka is coming to Sri Lanka's live scene. Join the guest list to get in before everyone else, whether you perform, run a crew, own a venue or plan events.</p>
     <div class="what"><span>Find acts</span><span>Check dates</span><span>Book in one place</span></div>
-    <div class="stats"><div><b>1 min</b><small>to sign up</small></div><div><b>5</b><small>ways to join</small></div><div><b>All island</b><small>Sri Lanka</small></div></div>
 
   </section>
 
@@ -187,11 +185,6 @@ footer a{color:var(--gig)}
       <li><span class="n">2</span><span><b>Founding profile</b>Artists, crews and venues set up before launch day.</span></li>
       <li><span class="n">3</span><span><b>Move up the list</b>Share your invite link. Every friend who joins moves you up.</span></li>
     </ul>
-  <aside class="side">
-    <div class="who"><h3>Who's joining</h3>
-      <div class="tags"><span>Bands</span><span>DJs</span><span>Singers</span><span>Musicians</span><span>Dancers</span><span>Cultural performers</span><span>Hosts &amp; MCs</span><span>Sound &amp; lights</span><span>Photo &amp; video</span><span>Stage crews</span><span>Hotels</span><span>Halls</span><span>Outdoor venues</span><span>Organizers</span></div>
-    </div>
-  </aside>
   <section class="ticket" id="join" aria-labelledby="joinT">
     <div class="t-head"><small>ADMIT ONE ✦ EARLY ACCESS</small><h2 id="joinT">Your guest pass</h2><p class="admit" id="admit">Admit: <span id="admitName">your name here</span></p><div class="stub" aria-hidden="true">NO.<br>— — —</div></div>
     <div class="perf" aria-hidden="true"></div>
