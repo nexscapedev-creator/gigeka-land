@@ -7,9 +7,9 @@
   const form = $("form"), out = $("out");
   const ref = (new URLSearchParams(location.search).get("ref") || "").replace(/[^a-z0-9]/gi, "").slice(0, 8);
   const ROLES = {
-    artist:{ label:"Artist", name:"Name or act name", cat:"What do you perform?", opts:["Band","DJ","Singer","Musician","Dancers","Cultural performers","Host / MC","Other"] },
-    crew:{ label:"Crew", name:"Name or company", cat:"What do you do?", opts:["Sound & lights","Photo & video","Stage & setup","Other"] },
-    venue:{ label:"Venue", name:"Venue name", cat:"Type of venue", opts:["Hotel","Hall","Club & bar","Outdoor / garden","Other"] },
+    artist:{ label:"Artist", name:"Name or act name", cat:"What do you perform?", opts:["Band","DJ","Singer","Rapper","Musician","Dancers","Cultural performers","Host / MC","Comedian","Other"] },
+    crew:{ label:"Crew", name:"Name or company", cat:"What do you do?", opts:["Sound","Lighting","Photography","Videography","Stage & setup","Decor","Other"] },
+    venue:{ label:"Venue", name:"Venue name", cat:"Type of venue", opts:["Hotel","Hall","Club & bar","Restaurant / café","Outdoor / garden","Beach","Other"] },
     organizer:{ label:"Organizer", name:"Your name", cat:"What do you plan?", opts:["Weddings","Corporate events","Parties","Concerts & festivals","Campus events","Cultural events","Other"] },
     fan:{ label:"Fan", name:"Your name", cat:"", opts:[] }
   };
@@ -20,10 +20,11 @@
 
   function setRole(r){
     const R = ROLES[r]; $("nameLbl").textContent = R.name; $("catLbl").textContent = R.cat;
-    $("catBox").hidden = !R.opts.length;
-    form.category.innerHTML = `<option value="">Choose…</option>` + R.opts.map(o => `<option>${o}</option>`).join("");
+    $("catBox").hidden = !R.opts.length; $("catOther").hidden = true; $("catOther").value = "";
+    $("catChips").innerHTML = R.opts.map(o => `<label><input type="radio" name="category" value="${o}"><span>${o}</span></label>`).join("");
   }
-  form.addEventListener("change", e => { if(e.target.name === "role") setRole(e.target.value); });
+  form.addEventListener("change", e => { if(e.target.name === "role") setRole(e.target.value);
+    if(e.target.name === "category"){ const o = e.target.value === "Other"; $("catOther").hidden = !o; if(o) $("catOther").focus(); } });
   setRole("artist");
 
   /* live counter */
@@ -44,6 +45,7 @@
   form.addEventListener("submit", async e => {
     e.preventDefault(); out.textContent = "";
     const f = Object.fromEntries(new FormData(form));
+    f.category = f.category === "Other" ? ((f.catOther || "").trim().slice(0, 40) || "Other") : (f.category || "");
     if(f.website) return;                       /* bots fill the hidden field */
     const bad = !f.name.trim() ? form.name : !valid(f.email.trim()) ? form.email : null;
     if(bad){ bad.setAttribute("aria-invalid", "true"); bad.focus(); out.textContent = bad === form.name ? "Add your name." : "Check your email address."; return; }

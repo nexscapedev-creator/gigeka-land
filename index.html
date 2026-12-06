@@ -109,6 +109,14 @@ legend{font-weight:700;font-size:.88rem;margin-bottom:8px;color:#CFCBC2}
 .roles label:has(input:checked){background:var(--gig);color:#000;border-color:var(--gig);transform:translateY(-2px);box-shadow:0 6px 18px rgba(254,205,4,.25)}
 .roles label:has(input:focus-visible){outline:3px solid var(--gig);outline-offset:2px}
 .roles input{position:absolute;opacity:0;pointer-events:none}
+.cat .chips{display:flex;flex-wrap:wrap;gap:7px}
+.cat .chips label{position:relative;cursor:pointer}
+.cat .chips input{position:absolute;opacity:0;pointer-events:none}
+.cat .chips span{display:inline-block;font:700 .82rem var(--body);padding:.45em .9em;border:2px solid var(--line);border-radius:999px;background:#111010;color:#CFCBC2;transition:border-color .15s,background .15s}
+.cat .chips label:hover span{border-color:#6F6A61}
+.cat .chips input:checked+span{background:var(--gig);color:#000;border-color:var(--gig)}
+.cat .chips input:focus-visible+span{outline:3px solid var(--gig);outline-offset:2px}
+.cat #catOther{margin-top:10px}
 details.opt{border:2px dashed var(--line);border-radius:12px;padding:11px 13px}
 details.opt summary{cursor:pointer;font-weight:700;font-size:.88rem;list-style:none;color:var(--ink)}
 details.opt summary::-webkit-details-marker{display:none}
@@ -226,12 +234,13 @@ footer a{color:var(--gig)}
           <label><input type="radio" name="role" value="organizer"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M8 14h3M8 17h6"/></svg>Organizer</label>
         </div>
       </fieldset>
+      <fieldset id="catBox" class="cat"><legend id="catLbl">What do you perform?</legend>
+        <div class="chips" id="catChips"></div>
+        <input id="catOther" name="catOther" maxlength="40" placeholder="Tell us what you do" hidden>
+      </fieldset>
       <label class="f"><span id="nameLbl">Name or act name</span><input name="name" required maxlength="80" autocomplete="name"></label>
       <label class="f">Email<input name="email" type="email" required maxlength="200" autocomplete="email" inputmode="email"></label>
-      <div class="two">
-        <label class="f">City<input name="city" maxlength="40" list="cities" placeholder="Colombo" autocomplete="address-level2"></label>
-        <label class="f" id="catBox"><span id="catLbl">What do you do?</span><select name="category"></select></label>
-      </div>
+      <label class="f">City<input name="city" maxlength="40" list="cities" placeholder="Colombo" autocomplete="address-level2"></label>
       <details class="opt"><summary>+ Add WhatsApp or Instagram <small>(optional)</small></summary>
       <div class="two">
         <label class="f">WhatsApp <small>(optional)</small><input name="whatsapp" type="tel" maxlength="20" placeholder="07X XXX XXXX" inputmode="tel" autocomplete="tel"></label>
