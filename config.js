@@ -5,6 +5,5 @@ window.GL_CONFIG = {
   supabaseUrl: "https://ertfxarwyxupvxfnxysu.supabase.co",
   supabaseKey: "sb_publishable_kPoLp1498hdCBteG413_TQ_TM3AmLiU",   // publishable key: safe in the browser
   siteUrl: "https://gigeka.lk",
-  instagram: "gigeka.lk",
-  contactEmail: "hello@gigeka.lk"
+  instagram: "gigeka.lk"
 };

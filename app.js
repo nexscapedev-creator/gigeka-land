@@ -15,7 +15,7 @@
   };
   $("yr").textContent = new Date().getFullYear();
   if(C.instagram){ $("ig").href = "https://instagram.com/" + C.instagram; $("ig").textContent = "@" + C.instagram + " on Instagram"; }
-  if(C.contactEmail){ $("mail").href = "mailto:" + C.contactEmail; $("mail").textContent = C.contactEmail; }
+  if(C.contactEmail && $("mail")){ $("mail").href = "mailto:" + C.contactEmail; $("mail").textContent = C.contactEmail; }
   $("previewNote").hidden = live;
 
   function setRole(r){
