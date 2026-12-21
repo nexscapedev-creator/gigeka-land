@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get on the guest list – GigEka</title>
+<meta name="description" content="GigEka is coming to Sri Lanka's live scene. Get on the guest list for early access as an artist, crew, venue or organizer.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="GigEka">
+<meta property="og:title" content="Get on the GigEka guest list"><meta property="og:description" content="Early access for Sri Lanka's artists, crews, venues and organizers.">
+<meta property="og:image" content="https://gigeka.lk/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0F0E0D">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="preload" href="assets/fonts/bowlby-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Bowlby One";font-weight:400;font-display:swap;src:url(assets/fonts/bowlby-one-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Bricolage Grotesque";font-weight:200 800;font-display:swap;src:url(assets/fonts/bricolage-grotesque-latin-opsz-normal.woff2) format("woff2-variations")}
+@font-face{font-family:"VT323";font-weight:400;font-display:swap;src:url(assets/fonts/vt323-latin-400-normal.woff2) format("woff2")}
+:root{--gig:#FECD04;--cherry:#E0362C;--bg:#0F0E0D;--bg2:#171614;--card:#1D1C1A;--line:#3A3833;--ink:#E9E8E4;--mute:#A39E93;--display:"Bowlby One",Impact,sans-serif;--body:"Bricolage Grotesque",system-ui,sans-serif;--mono:"VT323",monospace;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{font:17px/1.55 var(--body);background:var(--bg);color:var(--ink);min-height:100vh}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:repeating-conic-gradient(from 0deg at 72% 38%,rgba(255,255,255,.035) 0deg 5deg,transparent 5deg 10deg)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.16;mix-blend-mode:screen;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .6 0 0 0 0 .6 0 0 0 0 .55 0 0 0 .5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+a{color:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--gig);outline-offset:3px}
+.marquee{position:relative;z-index:2;background:var(--gig);color:#000;overflow:hidden;height:38px;display:flex;align-items:center}
+.marquee .track{display:flex;width:max-content;animation:mq 60s linear infinite;will-change:transform}
+.marquee .set{display:flex;flex:none;white-space:nowrap;font:26px var(--mono)}
+.marquee .set span{padding-right:24px}
+.marquee span::after{content:"✦";color:var(--cherry);margin-left:24px}
+@keyframes mq{to{transform:translateX(-50%)}}
+header{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;max-width:1360px;margin:0 auto;padding:20px 48px}
+header img{height:44px;width:auto}
+header .count{font:800 .85rem var(--body);border:2px solid var(--line);background:var(--bg2);border-radius:999px;padding:.45em 1em;display:flex;gap:8px;align-items:center}
+header .count i{width:8px;height:8px;border-radius:50%;background:var(--cherry);box-shadow:0 0 10px var(--cherry);animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.3}}
+.hright{display:flex;gap:10px;align-items:center}
+.play{display:inline-flex;align-items:center;gap:10px;font:800 .85rem var(--body);border:2px solid var(--gig);background:transparent;color:var(--gig);border-radius:999px;padding:.5em 1.05em .5em .8em;cursor:pointer;transition:background .15s,color .15s}
+.play:hover{background:rgba(254,205,4,.12)}
+.play.on{background:var(--gig);color:#000}
+.play[disabled]{opacity:.7;cursor:wait}
+.play .eq{display:inline-flex;align-items:flex-end;gap:2px;height:14px}
+.play .eq b{width:3px;height:5px;background:currentColor;border-radius:1px}
+.play.on .eq b{animation:eq .9s ease-in-out infinite}
+.play.on .eq b:nth-child(2){animation-delay:-.3s}.play.on .eq b:nth-child(3){animation-delay:-.6s}
+.play.loading .eq b{animation:eq .5s ease-in-out infinite}
+@keyframes eq{0%,100%{height:4px}50%{height:14px}}
+@media (max-width:520px){.play span{display:none}.play{padding:.55em .7em}}
+@media (prefers-reduced-motion:reduce){.play .eq b{animation:none!important}}
+.preview{position:relative;z-index:2;max-width:1360px;margin:0 auto 10px;padding:0 48px}
+.preview p{border:2px dashed var(--gig);color:var(--gig);border-radius:12px;padding:10px 14px;font-weight:700;font-size:.85rem}
+/* vinyl */
+.deco{position:absolute;left:0;right:0;top:38px;height:900px;overflow:hidden;pointer-events:none;z-index:2}
+.record{position:absolute;right:-210px;top:150px;width:520px;height:520px;border-radius:50%;background:repeating-radial-gradient(circle,#161514 0 2px,#252421 2px 3px,#0b0b0b 3px 6px);box-shadow:0 0 0 5px rgba(233,232,228,.18),0 30px 80px rgba(0,0,0,.6);animation:spin 18s linear infinite;opacity:.9;pointer-events:auto;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.record.scratching{cursor:grabbing}
+.record img{pointer-events:none;-webkit-user-drag:none}
+.scratch-hint{position:absolute;right:26px;top:690px;font:20px var(--mono);letter-spacing:.08em;color:var(--gig);opacity:.85;pointer-events:none;transform:rotate(-6deg)}
+.record::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 20deg,transparent 0 40deg,rgba(255,255,255,.1) 55deg,transparent 70deg 200deg,rgba(255,255,255,.07) 215deg,transparent 230deg)}
+.record .lab{position:absolute;left:50%;top:50%;width:190px;height:190px;margin:-95px;border-radius:50%;background:var(--gig);border:6px solid #000;display:grid;place-items:center}
+.record .lab img{width:140px}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* layout */
+main{position:relative;z-index:3;pointer-events:none;max-width:1360px;margin:0 auto;padding:24px 48px 40px;display:grid;grid-template-columns:minmax(0,1fr) 470px;grid-template-areas:"intro join" "perks join";grid-template-rows:auto 1fr;column-gap:90px;row-gap:34px;align-items:start}
+main>*{pointer-events:auto}
+.intro{grid-area:intro}.ticket{grid-area:join}.perks{grid-area:perks}.side{grid-area:side;display:grid;gap:14px}
+.intro{padding-top:30px}
+.kick{display:inline-flex;gap:10px;align-items:center;font:22px var(--mono);letter-spacing:.08em;background:var(--gig);color:#000;padding:2px 12px;border-radius:6px}
+.intro h1{margin-top:22px;font:400 clamp(2.6rem,5.2vw,4.9rem)/.95 var(--display);letter-spacing:-.01em}
+.intro h1 em{font-style:normal;display:inline-block;margin-top:8px;color:#000;background:var(--gig);padding:.02em .16em .06em;border:4px solid #000;border-radius:14px;box-shadow:7px 7px 0 var(--cherry);transform:rotate(-2deg)}
+.intro p.lede{font-size:1.15rem;margin:28px 0 22px;max-width:32em;color:#CFCBC2}
+.what{display:flex;flex-wrap:wrap;gap:8px}
+.what span{border:2px solid var(--line);color:var(--ink);border-radius:999px;padding:.35em .9em;font:700 .85rem var(--body);display:inline-flex;align-items:center;gap:8px;background:rgba(23,22,20,.7)}
+.what span::before{content:"✦";color:var(--gig)}
+.stats{display:flex;gap:28px;margin-top:26px}
+.stats div{border-left:3px solid var(--gig);padding-left:12px}
+.stats b{display:block;font:400 1.5rem var(--display)}
+.stats small{color:var(--mute);font-weight:600}
+/* perks strip */
+.perks{list-style:none;padding:0;margin:0;display:grid;gap:12px;max-width:560px}
+.perks li{display:flex;gap:14px;align-items:flex-start;background:rgba(23,22,20,.85);border:2px solid var(--line);border-radius:16px;padding:14px 16px;font-size:.95rem;color:#CFCBC2}
+.perks b{display:block;font-weight:800;color:var(--ink);font-size:.98rem;margin-bottom:2px}
+.perks .n{flex:none;width:34px;height:34px;border-radius:10px;background:var(--gig);color:#000;display:grid;place-items:center;font:400 1rem var(--display)}
+.who{background:rgba(23,22,20,.85);border:2px solid var(--line);border-radius:16px;padding:16px 18px}
+.who h3{font:400 1.05rem var(--display);margin-bottom:10px}
+.who .tags{display:flex;flex-wrap:wrap;gap:7px}
+.who .tags span{font:700 .8rem var(--body);padding:.3em .75em;border-radius:999px;border:1.5px solid var(--line);color:#CFCBC2}
+.who .tags span:nth-child(4n+1){border-color:var(--gig);color:var(--gig)}
+.igwrap{position:relative;z-index:1;max-width:1360px;margin:0 auto;padding:6px 48px 34px}
+.ig{display:flex;gap:14px;align-items:center;text-decoration:none;background:var(--gig);color:#000;border-radius:16px;padding:14px 18px;box-shadow:5px 5px 0 var(--cherry);transition:transform .12s,box-shadow .12s}
+.ig:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--cherry)}
+.ig .ic{flex:none;width:44px;height:44px;border-radius:12px;background:#000;color:var(--gig);display:grid;place-items:center}
+.ig b{display:block;font-weight:800}
+.ig span{font-size:.9rem;line-height:1.35}
+.ig .arr{margin-left:auto;font:800 .85rem var(--body);white-space:nowrap}
+/* ticket */
+.ticket{position:relative;background:var(--bg2);border:2px solid var(--line);border-radius:24px;box-shadow:0 30px 80px rgba(0,0,0,.55),10px 10px 0 var(--gig)}
+.ticket::before,.ticket::after{content:"";position:absolute;top:142px;width:30px;height:30px;border-radius:50%;background:var(--bg);border:2px solid var(--line)}
+.ticket::before{left:-16px;clip-path:inset(0 0 0 50%)}
+.ticket::after{right:-16px;clip-path:inset(0 50% 0 0)}
+.t-head{background:var(--gig);color:#000;border-radius:22px 22px 0 0;padding:20px 24px 22px;position:relative}
+.t-head small{font:22px var(--mono);letter-spacing:.06em}
+.t-head h2{font:400 1.85rem/1 var(--display);margin-top:4px}
+.t-head .stub{position:absolute;right:22px;top:18px;font:22px var(--mono);text-align:right;line-height:1}
+.admit{margin-top:10px;font:22px var(--mono);letter-spacing:.05em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.admit span.empty{opacity:.45}
+.perf{border-top:2px dashed var(--line);margin:0 26px}
+form{padding:22px 24px 24px;display:grid;gap:15px}
+.f{display:grid;gap:6px;font-weight:700;font-size:.88rem;color:#CFCBC2}
+.f small,legend small{font-weight:500;color:var(--mute)}
+input,select{font:inherit;font-size:1rem;font-weight:500;width:100%;padding:.72em 1em;border:2px solid var(--line);border-radius:12px;background:#111010;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+input::placeholder{color:#6F6A61}
+input:hover,select:hover{border-color:#57534B}
+input:focus,select:focus{outline:none;border-color:var(--gig);box-shadow:0 0 0 4px rgba(254,205,4,.15)}
+input[aria-invalid=true]{border-color:var(--cherry);box-shadow:0 0 0 4px rgba(224,54,44,.18)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+fieldset{border:0;padding:0}
+legend{font-weight:700;font-size:.88rem;margin-bottom:8px;color:#CFCBC2}
+.roles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.roles label{position:relative;cursor:pointer;display:grid;place-items:center;gap:5px;text-align:center;padding:11px 2px 9px;border:2px solid var(--line);border-radius:14px;background:#111010;font:700 .76rem var(--body);color:#CFCBC2;transition:border-color .15s,background .15s,transform .12s}
+.roles label:hover{border-color:#6F6A61}
+.roles label svg{display:block;width:24px;height:24px}
+.roles label:has(input:checked){background:var(--gig);color:#000;border-color:var(--gig);transform:translateY(-2px);box-shadow:0 6px 18px rgba(254,205,4,.25)}
+.roles label:has(input:focus-visible){outline:3px solid var(--gig);outline-offset:2px}
+.roles input{position:absolute;opacity:0;pointer-events:none}
+.cat .chips{display:flex;flex-wrap:wrap;gap:7px}
+.cat .chips label{position:relative;cursor:pointer}
+.cat .chips input{position:absolute;opacity:0;pointer-events:none}
+.cat .chips span{display:inline-block;font:700 .82rem var(--body);padding:.45em .9em;border:2px solid var(--line);border-radius:999px;background:#111010;color:#CFCBC2;transition:border-color .15s,background .15s}
+.cat .chips label:hover span{border-color:#6F6A61}
+.cat .chips input:checked+span{background:var(--gig);color:#000;border-color:var(--gig)}
+.cat .chips input:focus-visible+span{outline:3px solid var(--gig);outline-offset:2px}
+.cat #catOther{margin-top:10px}
+details.opt{border:2px dashed var(--line);border-radius:12px;padding:11px 13px}
+details.opt summary{cursor:pointer;font-weight:700;font-size:.88rem;list-style:none;color:var(--ink)}
+details.opt summary::-webkit-details-marker{display:none}
+details.opt summary small{font-weight:500;color:var(--mute)}
+details.opt[open]{border-style:solid}
+details.opt[open] summary{margin-bottom:12px}
+.ck{display:flex;gap:10px;align-items:flex-start;font-size:.86rem;font-weight:500;line-height:1.45;color:#CFCBC2;cursor:pointer}
+.ck input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:var(--gig);padding:0}
+.ck a{color:var(--gig)}
+.btn{font:800 1.05rem var(--body);padding:.95em 1.4em;border:0;border-radius:999px;background:var(--gig);color:#000;cursor:pointer;box-shadow:0 0 0 0 rgba(254,205,4,.5),5px 5px 0 var(--cherry);transition:transform .12s,box-shadow .12s;display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:0 0 30px rgba(254,205,4,.35),7px 7px 0 var(--cherry)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--cherry)}
+.btn[disabled]{opacity:.6;cursor:wait}
+.btn.light{background:var(--ink);color:#000;box-shadow:none}
+.out{min-height:1.2em;font-weight:700;color:#FF6A5E;font-size:.88rem}
+.fine{font-size:.76rem;color:var(--mute);font-weight:500;text-align:center}
+.hp{position:absolute;left:-9999px}
+/* pass */
+.pass{padding:26px 24px 28px;display:grid;gap:16px;text-align:center}
+.pass .no{font:400 clamp(4rem,11vw,6rem)/.9 var(--display);color:var(--gig)}
+.pass .no small{display:block;font:24px var(--mono);letter-spacing:.08em;color:var(--mute)}
+.pass .name{font:400 1.5rem var(--display)}
+.pass .tag{justify-self:center;background:var(--gig);color:#000;border-radius:999px;padding:.35em 1em;font:800 .82rem var(--body);text-transform:uppercase;letter-spacing:.05em}
+.barcode{height:52px;margin:4px auto 0;width:76%;background:repeating-linear-gradient(90deg,var(--ink) 0 3px,transparent 3px 5px,var(--ink) 5px 6px,transparent 6px 10px,var(--ink) 10px 14px,transparent 14px 16px);opacity:.9}
+.code{font:26px var(--mono);letter-spacing:.2em;color:var(--mute)}
+.pass .acts{display:flex;justify-content:center}
+.share{display:grid;gap:10px;background:#111010;border:2px solid var(--line);border-radius:14px;padding:14px;text-align:left}
+.share b{font-size:.92rem}
+.share .row{display:flex;gap:8px}
+.share input{font-size:.82rem}
+.share .btns{display:flex;flex-wrap:wrap;gap:8px}
+.share .btns a,.share .btns button{font:700 .84rem var(--body);border:2px solid var(--line);border-radius:999px;padding:.45em .95em;background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none}
+.share .btns a:hover,.share .btns button:hover{border-color:var(--gig);color:var(--gig)}
+.share .fine{text-align:left}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
+/* pass studio */
+dialog.studio{margin:auto;border:2px solid var(--line);border-radius:24px;background:var(--bg2);color:var(--ink);padding:0;width:min(960px,calc(100vw - 24px));max-height:calc(100vh - 24px);box-shadow:0 40px 120px rgba(0,0,0,.7)}
+dialog.studio::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(4px)}
+.st-wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:0;max-height:calc(100vh - 28px)}
+.st-prev{background:#0a0a0a;display:grid;place-items:center;padding:22px;border-radius:22px 0 0 22px;background-image:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,255,255,.03) 0deg 6deg,transparent 6deg 12deg)}
+.st-prev canvas{max-width:100%;max-height:calc(100vh - 90px);height:auto;width:auto;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.st-ctl{padding:22px 22px 24px;display:flex;flex-direction:column;gap:16px;overflow:auto}
+.st-top{display:flex;align-items:center;justify-content:space-between}
+.st-top h2{font:400 1.5rem var(--display)}
+.st-x{width:38px;height:38px;border-radius:50%;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-size:1rem}
+.st-x:hover{border-color:var(--gig);color:var(--gig)}
+.st-sub{color:var(--mute);font-size:.92rem;margin-top:-8px}
+.studio fieldset{border:0;padding:0;margin:0}
+.studio legend{font-weight:700;font-size:.85rem;color:#CFCBC2;margin-bottom:8px}
+.st-sw{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.st-sw button{aspect-ratio:1.15;border-radius:14px;border:2px solid var(--line);cursor:pointer;background:linear-gradient(135deg,var(--a) 0 62%,var(--b) 62%);color:transparent;font:800 .74rem var(--body);position:relative;overflow:hidden}
+.st-sw button::after{content:attr(data-look);position:absolute;left:0;right:0;bottom:0;padding:5px 0;background:rgba(0,0,0,.65);color:#fff;text-transform:capitalize;font:700 .72rem var(--body)}
+.st-sw button[aria-pressed=true]{border-color:var(--gig);box-shadow:0 0 0 3px rgba(254,205,4,.35)}
+.st-chips{display:flex;flex-wrap:wrap;gap:7px}
+.st-chips button,.st-seg button{font:700 .82rem var(--body);border:2px solid var(--line);border-radius:999px;background:#111010;color:#CFCBC2;padding:.45em .9em;cursor:pointer}
+.st-chips button:hover,.st-seg button:hover{border-color:#6F6A61}
+.st-chips button[aria-pressed=true],.st-seg button[aria-pressed=true]{background:var(--gig);color:#000;border-color:var(--gig)}
+.st-seg{display:flex;gap:8px}
+.st-seg button{flex:1}
+.st-save{margin-top:auto;width:100%}
+.st-ck{margin-top:2px}
+@media (max-width:760px){.st-wrap{grid-template-columns:1fr;overflow:auto}.st-prev{border-radius:22px 22px 0 0;padding:16px}.st-prev canvas{max-height:46vh}}
+/* faq + footer */
+.faq{position:relative;z-index:1;max-width:1360px;margin:0 auto;padding:10px 48px 30px;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.faq h2{grid-column:1/-1;font:400 1.8rem var(--display);margin-bottom:6px}
+.faq details{background:var(--bg2);border:2px solid var(--line);border-radius:16px;padding:15px 18px}
+.faq details[open]{border-color:#57534B}
+.faq summary{cursor:pointer;font-weight:800;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:400 1.2rem var(--display);line-height:1;color:var(--gig)}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin-top:10px;font-size:.93rem;color:#CFCBC2}
+details.privacy{position:relative;z-index:1;max-width:1360px;margin:0 auto;padding:0 48px 40px}
+details.privacy summary{cursor:pointer;font-weight:800;color:var(--mute)}
+details.privacy div{margin-top:10px;background:var(--bg2);border:2px solid var(--line);border-radius:14px;padding:16px 18px;font-size:.9rem;display:grid;gap:8px;color:#CFCBC2}
+details.privacy a{color:var(--gig)}
+footer{position:relative;z-index:1;border-top:2px solid var(--line);padding:24px 28px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;font-size:.88rem;color:var(--mute);max-width:1360px;margin:0 auto;padding-left:48px;padding-right:48px}
+footer a{color:var(--gig)}
+@media (max-width:980px){main{grid-template-columns:1fr;grid-template-areas:"intro" "join" "perks";grid-template-rows:auto;row-gap:30px}.perks,.side{max-width:none}.intro{padding-top:0}.perks{max-width:none}.record{width:300px;height:300px;right:-160px;top:90px;opacity:.6}.record .lab{width:110px;height:110px;margin:-55px}.record .lab img{width:80px}.scratch-hint{display:none}.faq{grid-template-columns:1fr}}
+@media (max-width:520px){.roles{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.t-head .stub{display:none}body{font-size:16px}header{padding:16px 20px}main,.faq,details.privacy,.preview,.igwrap,footer{padding-left:20px;padding-right:20px}.stats{gap:18px}}
+@media (prefers-reduced-motion:reduce){.marquee .track,.record,header .count i{animation:none}}
+</style>
+</head>
+<body>
+<div class="marquee" aria-hidden="true"><div class="track"><div class="set"><span>GUEST LIST NOW OPEN</span><span>GIGEKA</span><span>BRINGING EVERY GIG TOGETHER</span><span>ARTISTS</span><span>CREW</span><span>VENUES</span><span>ORGANIZERS</span><span>GUEST LIST NOW OPEN</span><span>GIGEKA</span><span>BRINGING EVERY GIG TOGETHER</span><span>ARTISTS</span><span>CREW</span><span>VENUES</span><span>ORGANIZERS</span><span>GUEST LIST NOW OPEN</span><span>GIGEKA</span><span>BRINGING EVERY GIG TOGETHER</span><span>ARTISTS</span><span>CREW</span><span>VENUES</span><span>ORGANIZERS</span></div><div class="set"><span>GUEST LIST NOW OPEN</span><span>GIGEKA</span><span>BRINGING EVERY GIG TOGETHER</span><span>ARTISTS</span><span>CREW</span><span>VENUES</span><span>ORGANIZERS</span><span>GUEST LIST NOW OPEN</span><span>GIGEKA</span><span>BRINGING EVERY GIG TOGETHER</span><span>ARTISTS</span><span>CREW</span><span>VENUES</span><span>ORGANIZERS</span><span>GUEST LIST NOW OPEN</span><span>GIGEKA</span><span>BRINGING EVERY GIG TOGETHER</span><span>ARTISTS</span><span>CREW</span><span>VENUES</span><span>ORGANIZERS</span></div></div></div>
+<header>
+  <a href="#join" aria-label="GigEka"><img src="logo.webp" alt="GigEka" width="68" height="46"></a>
+  <div class="hright"><span class="count" id="count" hidden><i aria-hidden="true"></i><span id="countText"></span></span>
+  <button type="button" class="play" id="playBtn" aria-pressed="false"><i class="eq" aria-hidden="true"><b></b><b></b><b></b></i><span>Play the record</span></button></div>
+</header>
+<div class="deco" aria-hidden="true"><div class="record"><div class="lab"><img src="logo.webp" alt="" draggable="false"></div></div></div>
+<div class="preview" id="previewNote" hidden><p>Preview mode: sign-ups are saved in this browser only until the guest list is connected.</p></div>
+<main>
+  <section class="intro">
+    <span class="kick">EARLY ACCESS ✦ SRI LANKA</span>
+    <h1>Get on the<br><em>guest list.</em></h1>
+    <p class="lede">Sri Lanka has never booked talent like this. We are pressing a limited first run, and the guest list hears it first.</p>
+    <div class="what"><span>Find acts</span><span>Check dates</span><span>Book in one place</span></div>
+
+  </section>
+
+  <ul class="perks">
+      <li><span class="n">1</span><span><b>Early access</b>You're first in when GigEka opens.</span></li>
+      <li><span class="n">2</span><span><b>Founding profile</b>Artists, crews and venues set up before launch day.</span></li>
+      <li><span class="n">3</span><span><b>Move up the list</b>Share your invite link. Every friend who joins moves you up.</span></li>
+    </ul>
+  <section class="ticket" id="join" aria-labelledby="joinT">
+    <div class="t-head"><small>ADMIT ONE ✦ EARLY ACCESS</small><h2 id="joinT">Your guest pass</h2><p class="admit" id="admit">Admit: <span id="admitName">your name here</span></p><div class="stub" aria-hidden="true">NO.<br>— — —</div></div>
+    <div class="perf" aria-hidden="true"></div>
+    <form id="form" novalidate>
+      <fieldset><legend>I'm joining as</legend>
+        <div class="roles">
+          <label><input type="radio" name="role" value="artist" checked><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v4M8.5 21.5h7"/></svg>Artist</label>
+          <label><input type="radio" name="role" value="crew"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><circle cx="12" cy="14.5" r="3.6"/><circle cx="12" cy="7" r="1.6"/></svg>Crew</label>
+          <label><input type="radio" name="role" value="venue"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10.5M19 21V10.5M9.5 21v-6h5v6M2 10.5 12 4l10 6.5"/></svg>Venue</label>
+          <label><input type="radio" name="role" value="organizer"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M8 14h3M8 17h6"/></svg>Organizer</label>
+        </div>
+      </fieldset>
+      <fieldset id="catBox" class="cat"><legend id="catLbl">What do you perform?</legend>
+        <div class="chips" id="catChips"></div>
+        <input id="catOther" name="catOther" maxlength="40" placeholder="Tell us what you do" hidden>
+      </fieldset>
+      <label class="f"><span id="nameLbl">Name or act name</span><input name="name" required maxlength="80" autocomplete="name"></label>
+      <label class="f">Email<input name="email" type="email" required maxlength="200" autocomplete="email" inputmode="email"></label>
+      <label class="f">City<input name="city" maxlength="40" list="cities" placeholder="Colombo" autocomplete="address-level2"></label>
+      <details class="opt"><summary>+ Add WhatsApp or Instagram <small>(optional)</small></summary>
+      <div class="two">
+        <label class="f">WhatsApp <small>(optional)</small><input name="whatsapp" type="tel" maxlength="20" placeholder="07X XXX XXXX" inputmode="tel" autocomplete="tel"></label>
+        <label class="f">Instagram <small>(optional)</small><input name="instagram" maxlength="40" placeholder="@yourhandle"></label>
+      </div></details>
+      <label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+      <label class="ck"><input type="checkbox" name="consent" required> <span>I agree that GigEka can store these details to contact me about early access. <a href="#privacy">How we use them</a></span></label>
+      <label class="ck"><input type="checkbox" name="updates"> <span>Send me launch news on email or WhatsApp too (optional).</span></label>
+      <p class="out" id="out" aria-live="polite"></p>
+      <button class="btn" type="submit" id="go">Put me on the list →</button>
+      <p class="fine">No spam. We'll only contact you about GigEka, and you can ask us to remove you any time.</p>
+    </form>
+    <div class="pass" id="pass" hidden tabindex="-1">
+      <div class="no"><small>YOU'RE GUEST NO.</small><span id="pNo">—</span></div>
+      <div class="name" id="pName"></div>
+      <span class="tag" id="pRole"></span>
+      <div class="barcode" aria-hidden="true"></div>
+      <div class="code" id="pCode"></div>
+      <div class="acts"><button class="btn" type="button" id="savePass">Make my shareable pass ✦</button></div>
+      <div class="share">
+        <b>Move up the list: share your invite link</b>
+        <div class="row"><label class="sr" for="link">Your invite link</label><input id="link" readonly><button class="btn light" type="button" id="copy" style="padding:.5em 1em;font-size:.85rem">Copy</button></div>
+        <div class="btns"><a id="wa" target="_blank" rel="noopener">WhatsApp</a><button type="button" id="shareBtn" hidden>Share…</button></div>
+        <span class="fine" id="invited"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="igwrap"><a class="ig" href="https://instagram.com/gigeka.lk" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor"/></svg></span><span><b>Follow the drop</b>Sneak peeks and launch news on Instagram</span><span class="arr">@gigeka.lk →</span></a></div>
+<section class="faq" aria-labelledby="faqT"><h2 id="faqT">Good to know</h2>
+  <details><summary>What is GigEka?</summary><p>A Sri Lankan platform where organizers find artists, crews and venues, check who's free and send booking requests, with everything kept in one shared record instead of lost chats.</p></details>
+  <details><summary>When does it open?</summary><p>We're opening in stages. People higher on the list get in first, so share your invite link to move up.</p></details>
+  <details><summary>I'm an artist. What happens next?</summary><p>Before launch we'll contact you to set up your founding profile, so organizers can find you from day one.</p></details>
+</section>
+<details class="privacy" id="privacy"><summary>How we use your details</summary><div>
+  <p>We collect your name, email, role, city and anything optional you add (category, WhatsApp, Instagram) so we can invite you to GigEka early and, for artists, crews and venues, help you set up your profile at launch.</p>
+  <p>We only use them for GigEka. We don't sell them or share them with advertisers. They're stored with our database provider (Supabase), which may keep data on servers outside Sri Lanka.</p>
+  <p>We aim to follow Sri Lanka's Personal Data Protection Act, No. 9 of 2022. To see, correct or delete your details, message us on Instagram at <a href="https://instagram.com/gigeka.lk" target="_blank" rel="noopener">@gigeka.lk</a>.</p>
+</div></details>
+<dialog id="studio" class="studio" aria-labelledby="stT">
+  <div class="st-wrap">
+    <div class="st-prev"><canvas id="stCv" aria-label="Your guest pass preview"></canvas></div>
+    <div class="st-ctl">
+      <div class="st-top"><h2 id="stT">Make your pass</h2><button type="button" class="st-x" data-close aria-label="Close">✕</button></div>
+      <p class="st-sub">Pick a look, then share it to your story.</p>
+      <fieldset><legend>Look</legend><div class="st-sw">
+        <button type="button" data-look="midnight" style="--a:#0F0E0D;--b:#FECD04">Midnight</button>
+        <button type="button" data-look="yellow" style="--a:#FECD04;--b:#000">Gig yellow</button>
+        <button type="button" data-look="cherry" style="--a:#E0362C;--b:#FECD04">Cherry</button></div></fieldset>
+      <fieldset><legend>Headline</legend><div class="st-chips">
+        <button type="button" data-headline="onlist">I'm on the guest list</button>
+        <button type="button" data-headline="early">Early access secured</button>
+        <button type="button" data-headline="drop">See you at the drop</button>
+        <button type="button" data-headline="first">First in line</button></div></fieldset>
+      <fieldset><legend>Size</legend><div class="st-seg">
+        <button type="button" data-fmt="story">Story 9:16</button><button type="button" data-fmt="post">Post 4:5</button></div></fieldset>
+      <label class="ck st-ck"><input type="checkbox" id="stCity" checked> <span>Show my city on the pass</span></label>
+      <button type="button" class="btn st-save" id="stSave">Share my pass</button>
+      <p class="fine">Tag <b>@gigeka.lk</b> when you post so we can reshare it.</p>
+    </div>
+  </div>
+</dialog>
+<datalist id="cities"><option>Colombo</option><option>Kandy</option><option>Galle</option><option>Negombo</option><option>Jaffna</option><option>Matara</option><option>Kurunegala</option><option>Anuradhapura</option><option>Trincomalee</option><option>Batticaloa</option><option>Nuwara Eliya</option><option>Ratnapura</option><option>Badulla</option></datalist>
+<footer><span>© <span id="yr">2026</span> GigEka</span><span><a id="ig" href="https://instagram.com/gigeka.lk" target="_blank" rel="noopener">@gigeka.lk on Instagram</a></span></footer>
+
+<script src="config.js"></script>
+<script>if(window.GL_CONFIG&&GL_CONFIG.supabaseUrl&&GL_CONFIG.supabaseKey)document.write('<script src="assets/supabase.js"><\/script>')</script>
+<script src="pass.js"></script>
+<script src="app.js"></script>
+<script src="scratch.js"></script>
+</body>
+</html>
