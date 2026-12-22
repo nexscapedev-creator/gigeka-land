@@ -1,0 +1,19 @@
+{
+  "name": "gigeka-land",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "dev": "vercel dev",
+    "test": "node --test test/",
+    "welcomes": "node --env-file=.env.production.local scripts/send-welcomes.mjs"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "^1.2.1"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3"
+  }
+}

@@ -223,6 +223,26 @@ html[data-theme="light"] .lights .beam{background:linear-gradient(rgba(247,203,4
 html[data-theme="light"] .lights .glow{background:radial-gradient(circle,rgba(247,203,45,calc(.08 + var(--e) * .3)) 0,transparent 66%);mix-blend-mode:multiply}
 html[data-theme="light"] .lights .flash{display:none}
 .thm svg{width:16px;height:16px}
+/* join button (was an Instagram link) */
+button.ticket{font:inherit;color:inherit;text-align:left;cursor:pointer;padding:0}
+button.ticket .cta{color:var(--cherry)}
+html:not([data-theme="light"]) button.ticket .cta{color:#F7CB2D}
+/* small Instagram contact button in the corner */
+.igc{position:fixed;right:18px;bottom:18px;z-index:30;text-decoration:none;padding:.55em .95em}
+.igc svg{display:block}
+@media (max-width:520px){.igc .t{display:none}.igc{padding:.6em;right:14px;bottom:14px}}
+/* guest list overlay */
+.gl{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;background:#0F0E0D;animation:glIn .22s ease-out}
+.gl[hidden]{display:none}
+.gl-bar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;height:52px;padding:0 14px 0 18px;background:#0F0E0D;border-bottom:3px solid #FECD04;color:#FECD04}
+.gl-t{font:400 15px/1 var(--display);letter-spacing:.04em}
+.gl-t b{font-weight:400;color:#E9E8E4}
+.gl-x{font:800 .85rem var(--body);color:#000;background:#FECD04;border:0;border-radius:999px;padding:.55em 1.05em;cursor:pointer}
+.gl-x:hover{background:#fff}
+.gl iframe{flex:1;width:100%;border:0;background:#0F0E0D}
+html.gl-open,html.gl-open body{overflow:hidden}
+@keyframes glIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.gl{animation:none}}
 html[data-theme="light"] .thm .sun,html:not([data-theme="light"]) .thm .moon{display:none}
 </style>
 </head>
@@ -253,10 +273,10 @@ html[data-theme="light"] .thm .sun,html:not([data-theme="light"]) .thm .moon{dis
   <h1>Play with<br>the vinyl<br>till we<br><span class="cook">cook.</span></h1>
   <div class="row">
   <p class="blurb">Sri Lanka has never booked talent like this. We are pressing a limited first run, <u>and the guest list hears it first.</u> Stay tuned.</p>
-  <a class="ticket" href="https://instagram.com/gigeka.lk" target="_blank" rel="noopener">
+  <button class="ticket" id="joinBtn" type="button" aria-haspopup="dialog" aria-controls="gl">
     <span class="stub">INVITE ONLY</span>
-    <span class="main"><small>Join the guest list</small><strong>@gigeka.lk</strong><span class="cta">On Instagram ↗</span></span>
-  </a>
+    <span class="main"><small>Guest list now open</small><strong>Join the list</strong><span class="cta">Free · takes a minute →</span></span>
+  </button>
   </div>
   <footer>© <span id="y">2026</span> GigEka · A venture by <b><a href="https://nexscape.dev" target="_blank" rel="noopener" style="text-decoration:none">Nexscape</a></b></footer>
 </main>
@@ -286,6 +306,15 @@ html[data-theme="light"] .thm .sun,html:not([data-theme="light"]) .thm .moon{dis
     </g>
   </svg>
   <div class="readout"><span class="rpm" id="rpm">33</span>RPM<span class="meter"><i id="meter"></i></span></div>
+</div>
+
+<a class="snd igc" href="https://instagram.com/gigeka.lk" target="_blank" rel="noopener" aria-label="GigEka on Instagram (opens in a new tab)">
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg><span class="t">@gigeka.lk</span>
+</a>
+
+<div class="gl" id="gl" role="dialog" aria-modal="true" aria-label="GigEka guest list" hidden>
+  <div class="gl-bar"><span class="gl-t">GIGEKA <b>✦</b> GUEST LIST</span><button class="gl-x" id="glClose" type="button">Close <span aria-hidden="true">✕</span></button></div>
+  <iframe id="glFrame" title="GigEka guest list sign-up" allow="clipboard-write; web-share"></iframe>
 </div>
 
 <div class="eq" id="eq" aria-hidden="true"></div>
@@ -394,11 +423,14 @@ const Sound = (() => {
 
   btn.addEventListener('click', e => { e.stopPropagation(); userMuted = on; setOn(!on); });
   // browsers block sound until the visitor interacts, so the music starts on the first tap, click or key press anywhere
-  const kick = e => { if (e.target.closest && e.target.closest('#snd,#thm')) return; if (!on && !userMuted) setOn(true); ['pointerdown', 'touchend', 'keydown'].forEach(ev => removeEventListener(ev, kick, true)); };
+  const kick = e => { if (e.target.closest && e.target.closest('#snd,#thm,#joinBtn,.igc,.gl')) return; if (!on && !userMuted) setOn(true); ['pointerdown', 'touchend', 'keydown'].forEach(ev => removeEventListener(ev, kick, true)); };
   ['pointerdown', 'touchend', 'keydown'].forEach(ev => addEventListener(ev, kick, true));
 
+  let wasOn = false;
   return {
     autoStart() { if (!on && !userMuted) setOn(true); },
+    pause() { wasOn = on; if (on) setOn(false); },
+    resume() { if (wasOn && !userMuted) setOn(true); wasOn = false; },
     update(r, dragging) {
       if (!ready || !on) return;
       const t = ctx.currentTime, rr = Math.max(-4, Math.min(4, r));
@@ -480,6 +512,47 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
+
+/* ---------------------------------------------------------------
+   GUEST LIST overlay: the sign-up page (guest-list/) opens on top
+   of the record. gigeka.lk/?ref=CODE (a friend's invite link) and
+   #guest-list open it straight away.
+---------------------------------------------------------------- */
+{
+  const gl = document.getElementById('gl'), frameEl = document.getElementById('glFrame'), joinBtn = document.getElementById('joinBtn'), closeBtn = document.getElementById('glClose');
+  const q = new URLSearchParams(location.search);
+  const code = v => (v || '').toLowerCase().replace(/[^a-f0-9]/g, '').slice(0, 8);
+  const ref = code(q.get('ref')), pass = code(q.get('pass'));
+  let lastFocus = null, viaHash = false;
+  function open(push = true) {
+    if (!gl.hidden) return;
+    if (!frameEl.src) {
+      const p = new URLSearchParams({ embed: '1' }); if (ref) p.set('ref', ref); if (pass) p.set('pass', pass);
+      frameEl.src = 'guest-list/?' + p;
+    }
+    lastFocus = document.activeElement;
+    gl.hidden = false; document.documentElement.classList.add('gl-open');
+    if (typeof Sound !== 'undefined' && Sound.pause) Sound.pause();
+    if (push && location.hash !== '#guest-list') { history.pushState({ gl: 1 }, '', '#guest-list'); viaHash = true; }
+    closeBtn.focus();
+    try { frameEl.contentWindow && frameEl.contentWindow.focus(); } catch (_) {}
+  }
+  function close(fromHistory = false) {
+    if (gl.hidden) return;
+    gl.hidden = true; document.documentElement.classList.remove('gl-open');
+    if (typeof Sound !== 'undefined' && Sound.resume) Sound.resume();
+    if (!fromHistory && location.hash === '#guest-list') { if (viaHash) history.back(); else history.replaceState(null, '', location.pathname + location.search); }
+    viaHash = false;
+    (lastFocus || joinBtn).focus();
+  }
+  joinBtn.addEventListener('click', e => { e.stopPropagation(); open(); });
+  closeBtn.addEventListener('click', () => close());
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !gl.hidden) close(); });
+  addEventListener('popstate', () => { if (location.hash === '#guest-list') open(false); else close(true); });
+  addEventListener('message', e => { if (e.origin === location.origin && e.data && e.data.gl === 'close') close(); });
+  gl.addEventListener('keydown', e => { if (e.key === 'Tab') { e.preventDefault(); (document.activeElement === closeBtn ? frameEl : closeBtn).focus(); } });
+  if (ref || pass || location.hash === '#guest-list') open(false);
+}
 </script>
 </body>
 </html>

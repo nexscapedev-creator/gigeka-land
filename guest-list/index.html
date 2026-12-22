@@ -151,6 +151,8 @@ details.opt[open] summary{margin-bottom:12px}
 .out{min-height:1.2em;font-weight:700;color:#FF6A5E;font-size:.88rem}
 .fine{font-size:.76rem;color:var(--mute);font-weight:500;text-align:center}
 .hp{position:absolute;left:-9999px}
+.ts{margin:4px 0 2px;min-height:65px}
+.ts[hidden]{display:none}
 /* pass */
 .pass{padding:26px 24px 28px;display:grid;gap:16px;text-align:center}
 .pass .no{font:400 clamp(4rem,11vw,6rem)/.9 var(--display);color:var(--gig)}
@@ -225,7 +227,7 @@ footer a{color:var(--gig)}
   <button type="button" class="play" id="playBtn" aria-pressed="false"><i class="eq" aria-hidden="true"><b></b><b></b><b></b></i><span>Play the record</span></button></div>
 </header>
 <div class="deco" aria-hidden="true"><div class="record"><div class="lab"><img src="logo.webp" alt="" draggable="false"></div></div></div>
-<div class="preview" id="previewNote" hidden><p>Preview mode: sign-ups are saved in this browser only until the guest list is connected.</p></div>
+<div class="preview" id="previewNote" hidden><p>Preview mode: sign-ups are saved in this browser only.</p></div>
 <main>
   <section class="intro">
     <span class="kick">EARLY ACCESS ✦ SRI LANKA</span>
@@ -267,6 +269,7 @@ footer a{color:var(--gig)}
       <label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
       <label class="ck"><input type="checkbox" name="consent" required> <span>I agree that GigEka can store these details to contact me about early access. <a href="#privacy">How we use them</a></span></label>
       <label class="ck"><input type="checkbox" name="updates"> <span>Send me launch news on email or WhatsApp too (optional).</span></label>
+      <div class="ts" id="ts" hidden></div>
       <p class="out" id="out" aria-live="polite"></p>
       <button class="btn" type="submit" id="go">Put me on the list →</button>
       <p class="fine">No spam. We'll only contact you about GigEka, and you can ask us to remove you any time.</p>
@@ -296,8 +299,8 @@ footer a{color:var(--gig)}
 </section>
 <details class="privacy" id="privacy"><summary>How we use your details</summary><div>
   <p>We collect your name, email, role, city and anything optional you add (category, WhatsApp, Instagram) so we can invite you to GigEka early and, for artists, crews and venues, help you set up your profile at launch.</p>
-  <p>We only use them for GigEka. We don't sell them or share them with advertisers. They're stored with our database provider (Supabase), which may keep data on servers outside Sri Lanka.</p>
-  <p>We aim to follow Sri Lanka's Personal Data Protection Act, No. 9 of 2022. To see, correct or delete your details, message us on Instagram at <a href="https://instagram.com/gigeka.lk" target="_blank" rel="noopener">@gigeka.lk</a>.</p>
+  <p>We only use them for GigEka. We don't sell them or share them with advertisers. They're stored with our database provider (Supabase), and your welcome email is sent through our email provider (Resend). Both may keep data on servers outside Sri Lanka.</p>
+  <p>We aim to follow Sri Lanka's Personal Data Protection Act, No. 9 of 2022. To see, correct or delete your details, email <a href="mailto:privacy@gigeka.lk">privacy@gigeka.lk</a> or message us on Instagram at <a href="https://instagram.com/gigeka.lk" target="_blank" rel="noopener">@gigeka.lk</a>.</p>
 </div></details>
 <dialog id="studio" class="studio" aria-labelledby="stT">
   <div class="st-wrap">
@@ -326,7 +329,6 @@ footer a{color:var(--gig)}
 <footer><span>© <span id="yr">2026</span> GigEka</span><span><a id="ig" href="https://instagram.com/gigeka.lk" target="_blank" rel="noopener">@gigeka.lk on Instagram</a></span></footer>
 
 <script src="config.js"></script>
-<script>if(window.GL_CONFIG&&GL_CONFIG.supabaseUrl&&GL_CONFIG.supabaseKey)document.write('<script src="assets/supabase.js"><\/script>')</script>
 <script src="pass.js"></script>
 <script src="app.js"></script>
 <script src="scratch.js"></script>

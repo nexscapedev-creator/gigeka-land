@@ -28,7 +28,8 @@ window.GLPass = (() => {
     x.fillStyle = L.strip; x.fillRect(0, 0, W, 72); x.fillStyle = L.stripInk; x.font = `44px ${M}`; x.textBaseline = "middle";
     let sx = -20; const t = "GUEST LIST ✦ EARLY ACCESS ✦ GIGEKA ✦ "; while(sx < W){ x.fillText(t, sx, 38); sx += x.measureText(t).width; } x.textBaseline = "alphabetic";
     /* vinyl with logo label */
-    const cx = W * .8, cy = sy(380), R = story ? 290 : 230;
+    /* the 4:5 post is shorter, so the record shrinks and sits below the marquee strip */
+    const cx = W * .8, R = story ? 290 : 190, cy = story ? 380 : 72 + 34 + R;
     x.save(); x.shadowColor = "rgba(0,0,0,.35)"; x.shadowOffsetX = 14; x.shadowOffsetY = 14; x.fillStyle = L.rec; x.beginPath(); x.arc(cx, cy, R, 0, 7); x.fill(); x.restore();
     if(o.look === "midnight"){ x.strokeStyle = "rgba(233,232,228,.25)"; x.lineWidth = 5; x.beginPath(); x.arc(cx, cy, R - 2, 0, 7); x.stroke(); }
     x.strokeStyle = "rgba(255,255,255,.07)"; x.lineWidth = 2; for(let k = R * .38; k < R - 6; k += 9){ x.beginPath(); x.arc(cx, cy, k, 0, 7); x.stroke(); }

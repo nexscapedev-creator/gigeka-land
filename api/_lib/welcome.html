@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="x-apple-disable-message-reformatting">
+<meta name="color-scheme" content="dark">
+<meta name="supported-color-schemes" content="dark">
+<title>You're on the GigEka guest list</title>
+<!--[if mso]><noscript><xml><o:OfficeDocumentSettings><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml></noscript><![endif]-->
+<style>
+/* Web fonts load in Apple Mail, iOS Mail and some others; everyone else gets the fallbacks. */
+@font-face{font-family:"Bowlby One";font-weight:400;src:url({{asset_base}}fonts/bowlby-one-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Bricolage Grotesque";font-weight:200 800;src:url({{asset_base}}fonts/bricolage-grotesque-latin-opsz-normal.woff2) format("woff2")}
+@font-face{font-family:"VT323";font-weight:400;src:url({{asset_base}}fonts/vt323-latin-400-normal.woff2) format("woff2")}
+:root{color-scheme:dark;supported-color-schemes:dark}
+body,table,td,a{-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%}
+table,td{mso-table-lspace:0;mso-table-rspace:0}
+img{-ms-interpolation-mode:bicubic;border:0;outline:none;text-decoration:none;display:block}
+body{margin:0!important;padding:0!important;width:100%!important;background:#0F0E0D}
+a{color:#FECD04}
+.btn a:hover{background:#ffffff!important}
+@media screen and (max-width:620px){
+  .wrap{width:100%!important}
+  .px{padding-left:22px!important;padding-right:22px!important}
+  .h1{font-size:30px!important;line-height:34px!important}
+  .stack{display:block!important;width:100%!important}
+  .stack-gap{padding-top:12px!important}
+}
+/* stop Gmail/Outlook "dark mode" from flipping our already-dark colours */
+[data-ogsc] .yellow-bg,[data-ogsb] .yellow-bg{background:#FECD04!important}
+[data-ogsc] .yellow-bg-ink{color:#000000!important}
+u + .body .gmail-ink{color:#E9E8E4!important}
+</style>
+</head>
+<body class="body" style="margin:0;padding:0;background:#0F0E0D;">
+<!-- preheader: the grey preview line in the inbox -->
+<div style="display:none;font-size:1px;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;mso-hide:all;">You're guest No. {{guest_no}}. Share your invite link to move up the list.&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;</div>
+
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#0F0E0D" style="background:#0F0E0D;">
+<tr><td align="center" style="padding:24px 10px 40px;">
+
+<!--[if mso]><table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
+<table role="presentation" class="wrap" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px;background:#0F0E0D;">
+
+  <!-- logo row -->
+  <tr><td style="padding:0 4px 16px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+      <td align="left"><a href="{{site_url}}" target="_blank"><img src="{{asset_base}}logo.png" width="76" alt="GigEka" style="width:76px;height:auto;"></a></td>
+      <td align="right" style="font-family:'VT323','Courier New',Courier,monospace;font-size:18px;letter-spacing:1px;color:#A39E93;">NO. <span style="color:#FECD04;">{{guest_no}}</span></td>
+    </tr></table>
+  </td></tr>
+
+  <!-- hero graphic -->
+  <tr><td style="border-radius:18px;overflow:hidden;">
+    <a href="{{site_url}}" target="_blank"><img src="{{asset_base}}banner.png" width="600" alt="You're on the list. Admit one, early access." style="width:100%;max-width:600px;height:auto;border-radius:18px;background:#0F0E0D;color:#FECD04;font-family:Arial,sans-serif;font-size:28px;font-weight:bold;"></a>
+  </td></tr>
+
+  <!-- greeting -->
+  <tr><td class="px" style="padding:34px 36px 8px;font-family:'Bricolage Grotesque','Helvetica Neue',Helvetica,Arial,sans-serif;">
+    <p class="h1 gmail-ink" style="margin:0 0 14px;font-family:'Bowlby One',Impact,'Arial Black',sans-serif;font-size:34px;line-height:38px;color:#E9E8E4;font-weight:400;">Hey {{first_name}},<br><span style="color:#FECD04;">your pass is ready.</span></p>
+    <p class="gmail-ink" style="margin:0;font-size:17px;line-height:26px;color:#E9E8E4;">You're officially on the GigEka guest list as <b style="color:#FECD04;">guest No. {{guest_no}}</b>. We're pressing a limited first run of Sri Lanka's home for live talent, and you'll hear about it before anyone else.</p>
+  </td></tr>
+
+  <!-- personal ticket -->
+  <tr><td style="padding:26px 0 6px;">
+    <a href="{{pass_url}}" target="_blank"><img src="{{ticket_url}}" width="600" alt="GigEka guest pass. Admit one, early access. Guest No. {{guest_no}}, {{name}}, {{role_line}}." style="width:100%;max-width:600px;height:auto;background:#1D1C1A;color:#E9E8E4;font-family:Arial,sans-serif;font-size:18px;"></a>
+  </td></tr>
+
+  <!-- make your shareable pass -->
+  <tr><td align="center" style="padding:18px 20px 8px;">
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td class="btn yellow-bg" bgcolor="#FECD04" style="border-radius:999px;background:#FECD04;box-shadow:4px 4px 0 #E0362C;">
+      <!--[if mso]><v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" href="{{pass_url}}" style="height:54px;v-text-anchor:middle;width:320px;" arcsize="50%" stroke="f" fillcolor="#FECD04"><center style="color:#000000;font-family:Arial,sans-serif;font-size:17px;font-weight:bold;">Make my shareable pass ✦</center></v:roundrect><![endif]-->
+      <!--[if !mso]><!--><a class="yellow-bg-ink" href="{{pass_url}}" target="_blank" style="display:inline-block;padding:16px 34px;font-family:'Bricolage Grotesque','Helvetica Neue',Helvetica,Arial,sans-serif;font-size:17px;font-weight:800;color:#000000;text-decoration:none;border-radius:999px;background:#FECD04;">Make my shareable pass ✦</a><!--<![endif]-->
+    </td></tr></table>
+    <p style="margin:14px 0 0;font-family:'Bricolage Grotesque','Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;line-height:20px;color:#A39E93;">Pick a look and post it to your story.</p>
+  </td></tr>
+
+  <!-- move up the list -->
+  <tr><td style="padding:34px 0 0;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#1D1C1A" style="background:#1D1C1A;border:3px solid #FECD04;border-radius:18px;">
+      <tr><td class="px" style="padding:28px 32px 30px;font-family:'Bricolage Grotesque','Helvetica Neue',Helvetica,Arial,sans-serif;">
+        <p style="margin:0 0 6px;font-family:'VT323','Courier New',Courier,monospace;font-size:20px;letter-spacing:1px;color:#FECD04;">MOVE UP THE LIST ✦</p>
+        <p class="h1" style="margin:0 0 12px;font-family:'Bowlby One',Impact,'Arial Black',sans-serif;font-size:26px;line-height:30px;color:#E9E8E4;font-weight:400;">Bring your crew.</p>
+        <p style="margin:0 0 18px;font-size:16px;line-height:24px;color:#E9E8E4;">People higher on the list get in first. Every friend who joins with your link moves you up. {{invited_line}}</p>
+        <!-- invite link box -->
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+          <td bgcolor="#0F0E0D" style="background:#0F0E0D;border:2px dashed #3A3833;border-radius:12px;padding:14px 16px;font-family:'VT323','Courier New',Courier,monospace;font-size:20px;line-height:24px;color:#E9E8E4;word-break:break-all;">
+            <a href="{{invite_link}}" target="_blank" style="color:#E9E8E4;text-decoration:none;">{{invite_link_display}}</a>
+          </td>
+        </tr></table>
+        <!-- share buttons -->
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:16px;"><tr>
+          <td class="stack" width="50%" style="padding-right:6px;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" class="yellow-bg" bgcolor="#FECD04" style="border-radius:999px;background:#FECD04;">
+              <a class="yellow-bg-ink" href="{{wa_link}}" target="_blank" style="display:block;padding:13px 10px;font-size:15px;font-weight:800;color:#000000;text-decoration:none;border-radius:999px;">Share on WhatsApp</a>
+            </td></tr></table>
+          </td>
+          <td class="stack stack-gap" width="50%" style="padding-left:6px;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" style="border-radius:999px;border:2px solid #E9E8E4;">
+              <a href="{{invite_link}}" target="_blank" style="display:block;padding:11px 10px;font-size:15px;font-weight:800;color:#E9E8E4;text-decoration:none;border-radius:999px;">Open my invite page</a>
+            </td></tr></table>
+          </td>
+        </tr></table>
+      </td></tr>
+    </table>
+  </td></tr>
+
+  <!-- what happens next -->
+  <tr><td class="px" style="padding:38px 36px 6px;font-family:'Bricolage Grotesque','Helvetica Neue',Helvetica,Arial,sans-serif;">
+    <p style="margin:0 0 18px;font-family:'VT323','Courier New',Courier,monospace;font-size:20px;letter-spacing:1px;color:#FECD04;">WHAT HAPPENS NEXT</p>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+      <tr><td width="46" valign="top" style="padding-bottom:18px;"><div style="width:34px;height:34px;line-height:34px;border-radius:50%;background:#FECD04;color:#000;text-align:center;font-family:'Bowlby One',Impact,'Arial Black',sans-serif;font-size:16px;">1</div></td>
+          <td valign="top" style="padding-bottom:18px;font-size:16px;line-height:23px;color:#E9E8E4;"><b>Early access.</b> <span style="color:#A39E93;">You're first in when GigEka opens.</span></td></tr>
+      <tr><td width="46" valign="top" style="padding-bottom:18px;"><div style="width:34px;height:34px;line-height:34px;border-radius:50%;background:#FECD04;color:#000;text-align:center;font-family:'Bowlby One',Impact,'Arial Black',sans-serif;font-size:16px;">2</div></td>
+          <td valign="top" style="padding-bottom:18px;font-size:16px;line-height:23px;color:#E9E8E4;"><b>Founding profile.</b> <span style="color:#A39E93;">Artists, crews and venues get set up before launch day, so organizers find you from day one.</span></td></tr>
+      <tr><td width="46" valign="top"><div style="width:34px;height:34px;line-height:34px;border-radius:50%;background:#E0362C;color:#FECD04;text-align:center;font-family:'Bowlby One',Impact,'Arial Black',sans-serif;font-size:16px;">3</div></td>
+          <td valign="top" style="font-size:16px;line-height:23px;color:#E9E8E4;"><b>The drop.</b> <span style="color:#A39E93;">We open in stages. Watch your inbox{{whatsapp_hint}}.</span></td></tr>
+    </table>
+  </td></tr>
+
+  <!-- instagram -->
+  <tr><td style="padding:30px 0 0;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="yellow-bg" bgcolor="#FECD04" style="background:#FECD04;border-radius:18px;">
+      <tr><td style="padding:20px 26px;font-family:'Bricolage Grotesque','Helvetica Neue',Helvetica,Arial,sans-serif;">
+        <a href="https://instagram.com/{{instagram}}" target="_blank" style="text-decoration:none;color:#000000;">
+          <span class="yellow-bg-ink" style="display:block;font-family:'Bowlby One',Impact,'Arial Black',sans-serif;font-size:20px;line-height:24px;color:#000000;">Follow the drop →</span>
+          <span class="yellow-bg-ink" style="display:block;font-size:15px;line-height:21px;color:#000000;">Sneak peeks and launch news on Instagram <b>@{{instagram}}</b></span>
+        </a>
+      </td></tr>
+    </table>
+  </td></tr>
+
+  <!-- footer -->
+  <tr><td class="px" align="center" style="padding:34px 30px 0;font-family:'Bricolage Grotesque','Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;line-height:20px;color:#7D786E;">
+    <p style="margin:0 0 6px;font-family:'VT323','Courier New',Courier,monospace;font-size:16px;letter-spacing:1px;color:#A39E93;">PLAY WITH THE VINYL TILL WE COOK ✦</p>
+    <p style="margin:0 0 10px;">You're getting this because you joined the guest list at <a href="{{site_url}}" target="_blank" style="color:#A39E93;">{{site_host}}</a> as {{email}}.</p>
+    <p style="margin:0 0 10px;">To see, change or remove your details, reply to this email or message <a href="https://instagram.com/{{instagram}}" target="_blank" style="color:#A39E93;">@{{instagram}}</a>.</p>
+    <p style="margin:0;">© {{year}} GigEka · A venture by <a href="https://nexscape.dev" target="_blank" style="color:#FECD04;text-decoration:none;font-weight:700;">Nexscape</a></p>
+  </td></tr>
+
+</table>
+<!--[if mso]></td></tr></table><![endif]-->
+
+</td></tr>
+</table>
+</body>
+</html>

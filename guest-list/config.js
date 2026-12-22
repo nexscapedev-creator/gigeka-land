@@ -1,9 +1,11 @@
-/* GigEka guest list settings.
-   Paste your Supabase Project URL and publishable (anon) key to save sign-ups for real.
-   Leave them empty and the page runs in preview mode (sign-ups stay in this browser only). */
+/* GigEka guest list settings (public: nothing secret goes here).
+   Sign-ups go to the /api functions, which hold the database and email keys on the server.
+   turnstileSiteKey: the Cloudflare Turnstile site key; leave empty to skip the bot check.
+   demo: true keeps sign-ups in this browser only (for trying the page without the API). */
 window.GL_CONFIG = {
-  supabaseUrl: "https://ertfxarwyxupvxfnxysu.supabase.co",
-  supabaseKey: "sb_publishable_kPoLp1498hdCBteG413_TQ_TM3AmLiU",   // publishable key: safe in the browser
+  api: "/api",
   siteUrl: "https://gigeka.lk",
-  instagram: "gigeka.lk"
+  instagram: "gigeka.lk",
+  turnstileSiteKey: "0x4AAAAAAG6nJdFtpM7p3eWN",
+  demo: false
 };
