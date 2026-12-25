@@ -354,7 +354,7 @@ const Sound = (() => {
   /* ---------- the track ---------- */
   // music.mp3 is fetched and decoded quietly after page load (no click needed for that)
   function loadSong() {
-    return fetch('music.mp3').then(r => r.arrayBuffer()).then(data => {
+    return fetch(window.GIGEKA_TRACK || 'music.mp3').then(r => r.arrayBuffer()).then(data => {
       const dec = new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(2, 1, 44100);
       return new Promise((ok, bad) => dec.decodeAudioData(data, ok, bad));
     }).then(buf => {
@@ -554,5 +554,6 @@ requestAnimationFrame(frame);
   if (ref || pass || location.hash === '#guest-list') open(false);
 }
 </script>
+<script src="festive.js" defer></script>
 </body>
 </html>
